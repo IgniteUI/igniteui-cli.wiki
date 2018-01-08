@@ -1,2 +1,2 @@
 * [Ignite UI CLI](home)
-* [New](new)
+* [Generate new project](new)
