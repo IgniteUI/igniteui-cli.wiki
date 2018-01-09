@@ -48,7 +48,7 @@ Following is a table that demonstrates what Ignite UI for JavaScript templates a
 | line-chart        |<code>ig add line-chart newLineChart</code><details>Line series template of Data Chart</details>| :white_check_mark: | :white_check_mark:   | :white_check_mark: |
 | pie-chart         |<code>ig add pie-chart newPieChart</code><details>The Pie Chart provides functionality for displaying various kinds of charts in web applications based on the HTML5 Canvas element.</details>| :white_check_mark: | :white_check_mark:   | :white_check_mark: |
 | radial-chart      |<code>ig add radial-chart newRadialChart</code><details>Radial series template of Data Chart</details>| :white_check_mark: | :white_check_mark:   | :white_check_mark: |
-| scatter-chart     |<code>ig add scatter-chart newScatterChart</code><details>Scatter series template of Data Chart</details>| :white_check_mark: | :issue#:                  | :white_check_mark: |
+| scatter-chart     |<code>ig add scatter-chart newScatterChart</code><details>Scatter series template of Data Chart</details>| :white_check_mark: | N/A                 | :white_check_mark: |
 
 ## Ignite UI for Angular templates
 Following is a table that demonstrates what Ignite UI for Angular templates are available:
