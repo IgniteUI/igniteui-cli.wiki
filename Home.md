@@ -11,7 +11,7 @@ To install the Ignite UI CLI:
 npm install -g igniteui-cli
 ```
 
-To get a guided experience through the available options, simply run:
+To get a [guided experience](step-by-step) through the available options, simply run:
 ```
 ig
 ```
