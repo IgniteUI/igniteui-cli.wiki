@@ -50,7 +50,7 @@ Keep in mind that creating a new application inside an existing application is n
 </details>
 
 ### <a id="ignite-ui-js"></a>Creating Ignite UI for JavaScript applications
-To create an application that is configured to use the Ignite UI for Angular controls, you need to provide the desired framework you want to work with as an argument. Following are examples of how to use the `new` command to create an Ignite UI for JavaScript applications in all supported frameworks:<br/>
+To create an application that is configured to use the Ignite UI for JavaScript controls, you need to provide the desired framework you want to work with as an argument. Following are examples of how to use the `new` command to create an Ignite UI for JavaScript applications in all supported frameworks:<br/>
 **In jQuery:** `ig new newIgniteUIjQuery` (jQuery is the default choice so you do not need to provide the "framework" argument)<br/>
 **In React:** `ig new newIgniteUIReact --framework=react`<br/>
 **In Angular:** `ig new newIgniteUIAngular --framework=angular --type=ig-ts`
