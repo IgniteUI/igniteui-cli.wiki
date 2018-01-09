@@ -4,8 +4,9 @@
 `ig new [name]` creates a new Ignite UI application.
 
 Using the `new` command, you can create a new jQuery, Angular or React application.
+The application will be configured to use either [Ignite UI for JavaScript](#ignite-ui-js) or [Ignite UI for Angular](#ignite-ui-ng) controls.
 The new application is created in a directory of the same name.
-Keep in mind that creating a new application inside an existing application is not supported. 
+Keep in mind that creating a new application inside an existing application is not supported.
 
 ## Arguments
 <details>
@@ -34,7 +35,7 @@ Keep in mind that creating a new application inside an existing application is n
     <code>--type</code> (alias: <code>-t</code>)
   </p>
   <p>
-    The available project types depend on the selected framework. Currently, when creating an Angular project, you can select between `ig-ts` and `igx-ts` types (the latter for Angular 5). jQuery and React projects support a single type only - `js` for jQuery and `es6` for React. As those are default project types, you do not need to provide `--type` argument when creating jQuery or React projects.
+    The available project types depend on the selected framework. Currently, when creating an Angular project, you can select between `ig-ts` and `igx-ts` types (the latter for applications that are configured to use Ignite UI for Angular). jQuery and React projects support a single type only - `js` for jQuery and `es6` for React. As those are default project types, you do not need to provide `--type` argument when creating jQuery or React projects.
   </p>
 </details>
 
@@ -47,3 +48,13 @@ Keep in mind that creating a new application inside an existing application is n
     Project theme (depends on project type).
   </p>
 </details>
+
+### <a id="ignite-ui-js"></a>Creating Ignite UI for JavaScript applications
+To create an application that is configured to use the Ignite UI for Angular controls, you need to provide the desired framework you want to work with as an argument. Following are examples of how to use the `new` command to create an Ignite UI for JavaScript applications in all supported frameworks:<br/>
+**In jQuery:** `ig new newIgniteUIjQuery` (jQuery is the default choice so you do not need to provide the "framework" argument)<br/>
+**In React:** `ig new newIgniteUIReact --framework=react`<br/>
+**In Angular:** `ig new newIgniteUIAngular --framework=angular --type=ig-ts`
+
+### <a id="ignite-ui-ng"></a>Creating Ignite UI for Angular applications
+To create an application that is configured to use the Ignite UI for Angular controls, you need to provide "igx-ts" as your  project type argument.<br/>
+**Example:** `ig new newIgniteUIAngular --framework=angular --type=igx-ts`
