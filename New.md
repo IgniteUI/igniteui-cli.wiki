@@ -1,7 +1,7 @@
 # ig new
 
 ## Overview
-`ig new [name] [framework] [type] [theme]` creates a new Ignite UI application.
+`ig new [name]` creates a new Ignite UI application.
 
 Using the `new` command, you can create a new jQuery, Angular (including Angular 5) and React application.
 The new application is created in a directory of the same name.
