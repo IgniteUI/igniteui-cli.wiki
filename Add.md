@@ -9,7 +9,7 @@ The quickstart projects do not support the `add` command, meaning that you canno
 ## Ignite UI for JavaScript templates
 Following is a table that demonstrates what Ignite UI for JavaScript templates are available in the supported frameworks:
 
-## Ignite UI for JavaScript templates
+## <a id="ignite-ui-js-templates"></a>Ignite UI for JavaScript templates
 Following is a table that demonstrates what Ignite UI for JavaScript templates are available in the supported frameworks:
 
 | Template          |  Code and description                                             | jQuery             | Angular           | React            |
