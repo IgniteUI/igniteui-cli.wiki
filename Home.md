@@ -1,7 +1,7 @@
 # Ignite UI CLI
 
 ### Overview
-The Ignite UI CLI is a tool to initialize, develop, scaffold  and maintain applications in a wide variety of frameworks. It provide you with predefined templates for [Ignite UI for JavaScript](https://www.infragistics.com/products/ignite-ui) and [Ignite UI for Angular](https://www.infragistics.com/products/ignite-ui-angular) controls. Ignite UI CLI will give you a quick-start for your next project even if you are a newcomer to the Ignite UI products and to the target frameworks.<br/>
+The Ignite UI CLI is a tool to initialize, develop, scaffold  and maintain applications in a wide variety of frameworks. It provides you with predefined templates for [Ignite UI for JavaScript](https://www.infragistics.com/products/ignite-ui) and [Ignite UI for Angular](https://www.infragistics.com/products/ignite-ui-angular) controls. Ignite UI CLI will give you a quick-start for your next project even if you are a newcomer to the Ignite UI products and to the target frameworks.<br/>
 **You can create projects and add Ignite UI for JavaScript controls in [jQuery](https://jquery.com), [Angular](https://angular.io) or [React](https://reactjs.org), executing the very same commands.**<br/>
 Using the Ignite UI CLI, you can also get advantage of the Ignite UI for Angular controls and you can implement them in your Angular 5 applications.
 
