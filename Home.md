@@ -19,6 +19,7 @@ ig
 If you prefer to provide the commands for generating an Ignite UI project, adding a new component, building and serving the project by yourself, you can use the following:
 ```
 ig new <project name> --framework=<framework> --type=<proj-type> --theme=<theme>
+cd <project name>
 ig add <component/template> <component_name>
 ig build
 ig start
