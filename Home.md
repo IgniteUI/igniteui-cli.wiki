@@ -34,3 +34,5 @@ For jQuery projects, navigate to http://localhost:3000/ . The app will automatic
 * [ig build](build)
 * [ig quickstart](quickstart)
 * [ig help](help)
+* [ig config](config)
+
