@@ -57,3 +57,7 @@ ig config add <property> <value>
   </p>
 </details>
 Adds a value to a configuration list.
+
+## Version
+
+`ig config` command is introduced in Ignite UI CLI v1.2.0
