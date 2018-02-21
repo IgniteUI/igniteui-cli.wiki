@@ -24,8 +24,8 @@ ig add <component/template> <component_name>
 ig build
 ig start
 ```
-For jQuery projects, navigate to http://localhost:3000/ . The app will automatically reload if you change any of the source files.<br/>
-**Note:** For Angular projects you need to navigate to http://localhost:3001/ and for React - http://localhost:3002/
+For Angular projects, navigate to http://localhost:4200/. The app will automatically reload if you change any of the source files.<br/>
+**Note:** For jQuery projects - navigate to http://localhost:3000/, for Angular Wrappers projects - navigate to http://localhost:3001/ and for React projects - http://localhost:3002/
 
 ### Available Commands
 * [ig new](new)
