@@ -1,6 +1,6 @@
 <p align="right">Introduced in Ignite UI CLI <strong>v1.2.0</strong></p>
 
-## Overview
+## ig config
 The `ig config` command performs read and write operation on the Ignite UI CLI configuration settings. 
 
 Ignite UI CLI stores configuration in an `ignite-ui-cli.json` file matching the [`Config`](https://github.com/IgniteUI/igniteui-cli/blob/master/lib/types/Config.d.ts) interface. Project structures created with Ignite UI CLI include such a file as local configuration. A per-user file can provide global defaults in case `ig config` is called with a --global flag . The global `ignite-ui-cli.json` file is stored under the current user home directory - usually `/home/<user>` for Unix and `C:\Users\<user>` for Windows. 
