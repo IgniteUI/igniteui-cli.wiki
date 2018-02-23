@@ -1,4 +1,4 @@
-# ig config
+<p align="right">Introduced in Ignite UI CLI <strong>v1.2.0</strong></p>
 
 ## Overview
 The `ig config` command performs read and write operation on the Ignite UI CLI configuration settings. 
@@ -57,7 +57,3 @@ ig config add <property> <value>
   </p>
 </details>
 Adds a value to a configuration list.
-
-## Version
-
-`ig config` command is introduced in Ignite UI CLI v1.2.0
