@@ -14,7 +14,7 @@ The generated quickstart application will be stored in the `output/` directory.
     <code>--framework</code> (alias: <code>-f</code>) <em>default value: "jquery"</em>
   </p>
    <p> Framework to setup the quickstart project.
-    The framework choices are: `jquery`, `angular` and `react"`.
+    The framework choices are: `jquery`, `angular` and `react`.
   </p>
   <p>Example: <code>ig quickstart --framework=angular</code></p>
 </details>
