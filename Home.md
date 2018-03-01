@@ -33,6 +33,7 @@ For Angular projects, navigate to http://localhost:4200/. The app will automatic
 * [ig start](start)
 * [ig build](build)
 * [ig quickstart](quickstart)
+* [ig generate](generate)
 * [ig help](help)
 * [ig config](config)
 
