@@ -52,9 +52,12 @@ Following is a table that demonstrates what Ignite UI for Angular templates are 
 
 | Template          |  Code and description                                                                         |
 | ----------------- | --------------------------------------------------------------------------------------------  |
-|<b>Grid</b>        |                                                                                               |
+|<b>Grids & Lists</b>        |                                                                                               |
 |grid               |<code>ig add grid newGrid</code><details>Basic template for IgxGrid.</details>                 |
 |awesome-grid       | <code>ig add awesome-grid newAwesomeGrid</code><details>A richer example of IgxGrid.</details>|
+|list               |<code>ig add list newList</code><details>Basic IgxList.</details>                 |
 |<b>Layouts</b>     |                                                                                               |
 |carousel           | <code>ig add carousel newCarousel</code><details>Basic IgxCarousel.</details>                 |
-|tabbar             | <code>ig add tabbar newTabbar</code><details>Three item tabbar template.</details>                 |
+|tabbar             | <code>ig add tabbar newTabbar</code><details>Three item tabbar template.</details>            |
+|<b>Scheduling</b>  |                                                                                               |
+|date-picker        | <code>ig add date-picker newDatePicker</code><details>Basic IgxDatePicker.</details>                 |
