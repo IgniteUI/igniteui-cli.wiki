@@ -17,6 +17,7 @@ Property |    Type    | Description
 ---------|------------|------------
 igPackageRegistry | `string` | The URL of the Infragistics Npm package registry
 customTemplates | `string[]` | A list of paths to load additional templates from
+skipGit | `boolean` | Skip git initialization and commit of the new project
 
 
 
