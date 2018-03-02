@@ -14,6 +14,9 @@ ig new
 
 This will activate the step by step mode and you will be asked a series of questions to help you create your new project.
 
+> **Note** Step by step mode relies on `Inquirer.js`, see [supported terminals](https://github.com/SBoudrias/Inquirer.js#support-os-terminals)
+
+
 
 ## Create a new project
 
