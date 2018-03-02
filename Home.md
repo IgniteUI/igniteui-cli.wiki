@@ -24,8 +24,14 @@ ig add <component/template> <component_name>
 ig build
 ig start
 ```
-For Angular projects, navigate to http://localhost:4200/. The app will automatically reload if you change any of the source files.<br/>
-**Note:** For jQuery projects - navigate to http://localhost:3000/, for Angular Wrappers projects - navigate to http://localhost:3001/ and for React projects - http://localhost:3002/
+Projects of different frameworks use different ports to open your application. This is made in order to reduce the risk of unexpected issues when working with different projects. The table below shows what port each of the frameworks is using:
+
+| Framework | Port |
+| --- | --- |
+| jQuery | http://localhost:3000/ |
+| Angular Wrappers | http://localhost:3001/ |
+| React | http://localhost:3002/ |
+| Angular | http://localhost:4200/ |
 
 ### Available Commands
 * [ig new](new)
