@@ -25,7 +25,7 @@ You will be asked for an input (like for providing a name for your application) 
 You may skip options via the ENTER key and in such case the default values will be set for those options.
 
 
-After you provide name, framework and a theme for your application, your new project's structure will be generated and you will be asked if you want to complete the process or to add a new Ignite UI view to your application:
+After you provide name, framework and a theme for your application, your new project's structure will be generated, git repository will be initialized and the project will be committed. Then you will be asked if you want to complete the process or to add a new Ignite UI view to your application:
 
 ## Add view
 
