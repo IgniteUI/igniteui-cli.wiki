@@ -3,4 +3,9 @@
 ## Overview
 `ig start` builds the application and starts a web server.
 
-jQuery applications are using port 3000, Angular applications are using port 3001 and React applications are using port 3002.
+| Framework | Port |
+| --- | --- |
+| jQuery | http://localhost:3000/ |
+| Angular Wrappers | http://localhost:3001/ |
+| React | http://localhost:3002/ |
+| Angular | http://localhost:4200/ |
