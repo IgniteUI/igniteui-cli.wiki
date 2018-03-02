@@ -55,3 +55,6 @@ Following is a table that demonstrates what Ignite UI for Angular templates are 
 |<b>Grid</b>        |                                                                                               |
 |grid               |<code>ig add grid newGrid</code><details>Basic template for IgxGrid.</details>                 |
 |awesome-grid       | <code>ig add awesome-grid newAwesomeGrid</code><details>A richer example of IgxGrid.</details>|
+|<b>Layouts</b>     |                                                                                               |
+|carousel           | <code>ig add carousel newCarousel</code><details>Basic IgxCarousel.</details>                 |
+|tabbar             | <code>ig add tabbar newTabbar</code><details>Three item tabbar template.</details>                 |
