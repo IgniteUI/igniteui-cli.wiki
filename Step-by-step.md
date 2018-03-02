@@ -12,7 +12,8 @@ or
 ig new
 ```
 
-This will activate the step by step mode and you will be asked a series of questions to help you create your new project:
+This will activate the step by step mode and you will be asked a series of questions to help you create your new project.
+
 
 ## Create a new project
 
