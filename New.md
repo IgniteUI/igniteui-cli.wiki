@@ -49,6 +49,16 @@ Keep in mind that creating a new application inside an existing application is n
   </p>
 </details>
 
+<details>
+  <summary>skip-git</summary>
+  <p>
+    <code>--skip-git</code> (alias: <code>-sg</code>)
+  </p>
+  <p>
+    When this option is used, the automatic repository initialization with Git will be skipped. If the option is omitted, then the global <a href="config">skipGit</a> configuration property is used.
+  </p>
+</details>
+
 ### <a id="ignite-ui-js"></a>Creating Ignite UI for JavaScript applications
 To create an application that is configured to use the Ignite UI for JavaScript controls, you need to provide the desired framework you want to work with as an argument. Following are examples of how to use the `new` command to create an Ignite UI for JavaScript applications in all supported frameworks:<br/>
 
