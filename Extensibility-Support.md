@@ -1,3 +1,4 @@
+## Create Custom Template
 ### Create Custom Template Automatically
 To automatically create a custom template, use the [`generate`](Generate) command. This will not only create a configuration file and a basic file structure but will also automatically register your new template to the Ignite UI CLI.
 
