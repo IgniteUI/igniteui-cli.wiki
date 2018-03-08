@@ -1,3 +1,4 @@
+<p align="right">Introduced in Ignite UI CLI <strong>v1.3.0</strong></p>
 ## ig list
 ---
 The `ig list` lists all templates for the specified framework and type. When you run the command within a project folder it will list all templates for the project's framework and type, even if you provide different once.
