@@ -76,7 +76,7 @@ If that's the case or you have created your custom template structure manually y
 
 | Control Groups  |     Components      |
 |-----------------| --------------------|
-| Grids&Lists	  | 	                |
+| Grids & Lists	  | 	                |
 |                 |   Grid              |
 |                 |   List              |
 | Layouts         |                     |
