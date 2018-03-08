@@ -1,7 +1,7 @@
 <p align="right">Introduced in Ignite UI CLI <strong>v1.3.0</strong></p>
 
 ## ig doc
----
+
 The `ig doc` searches the Infragistics knowledge base for information about a given search term.
 
 The command takes in a single search term and opens the Infragistics search in the default browser:\
