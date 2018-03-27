@@ -11,28 +11,33 @@ After you are done with creating those, there are two steps you need to execute 
 * You need to [register the custom template](#register) into the Ignite UI CLI
 * You need to [configure the `template.json`](#configure)
 
-## <a id='register'></a> Register custom template into Ignite UI CLI
+<a id='register'></a> 
+## Register custom template into Ignite UI CLI
 In case you have generated your template using the [`generate` command](Generate) the template gets automatically registered into the CLI, unless you have set the `skip-config` flag.
 If that's the case or you have created your custom template structure manually you need to use [`config` command](Config) to add the root folder of the custom template as a record to the `customTemplates` property of the config.
 ```bash
-    ig config add customTemplates <value>
+ig config add customTemplates <value>
 ```
-## <a id='configure'></a> Configure template.json
+
+<a id='configure'></a>
+## Configure template.json
 
 | Property | Description |
 | ---      | ---         |
 | id       | The id is a string property which should be unique for the framework you want to add the template to. If you add the template to a project using the [`add`](Add) command, you will need to provide this `id` as the first argument. |
 | name | The name is a string property representing the friendly name of the template which will be displayed when using the [ step by step mode ](step-by-step) of the CLI. |
 | description | The description is a string property describing the purpose of the template. |
-| dependencies | The dependencies is an array of strings (dependencies) - which are used from the CLI to load correct modules for the specific template. |
+| dependencies | A list of dependencies used from the CLI to load required resources for the specific template. Can be either an array of strings or objects. See [Template dependencies](#template-dependencies) for details. |
 | framework | The framework is a string property that defines in what framework the template will be available. Supported frameworks are: `"jquery"`, `"angular"` and `"react"`. |
-| projectType | The projectType is a string property that defines for what project type the template will be available. You can find all the available controls in the ["Project types" table](#tableProjectTypes). |
-| <a id='components'></a> components | The components is an array of strings (components) - which are used from the CLI to show the template under the correct control it refers to when using the [ step by step mode ](step-by-step). You can find all the available controls in the ["Control groups and components" table](#table) |
-| <a id='controlGroup'></a> controlGroup | The controlGroup is a string property which is used from the CLI to show the template under the correct control group when using the [ step by step mode ](step-by-step). You can find all the available controls in the ["Control groups and components" table](#table). |
+| projectType | The projectType is a string property that defines for what project type the template will be available. You can find all the available controls in the ["Project types" table](#project-types). |
+| <a id='components'></a> components | The components is an array of strings (components) - which are used from the CLI to show the template under the correct control it refers to when using the [ step by step mode ](step-by-step). You can find all the available controls in the ["Control groups and components" table](#control-groups) |
+| <a id='controlGroup'></a> controlGroup | The controlGroup is a string property which is used from the CLI to show the template under the correct control group when using the [ step by step mode ](step-by-step). You can find all the available controls in the ["Control groups and components" table](#control-groups). |
 | <a id='listInComponentTemplates'></a> listInComponentTemplates | The listInComponentTemplates is a boolean property which defines if the template will be shown under the selected [control group](#controlGroup) and [component](#components) alongside with the other templates when using the [ step by step mode ](step-by-step). If this is set to `true`, [listInCustomTemplates](#listInCustomTemplates) property should be set to `false`. |
 | <a id='listInCustomTemplates'></a> listInCustomTemplates | The listInComponentTemplates is a boolean property which defines if the template will be shown under the `Views` option, alongside with the other custom templates when using the [ step by step mode ](step-by-step). If this is set to `true`, [listInComponentTemplates](#listInComponentTemplates) property should be set to `false`. |
 
-## <a id='tableProjectTypes'></a> Project types
+
+<a id='tableProjectTypes'></a>
+## Project types
 
 *Following is the list of project types, depending on the selected framework.*
 
@@ -43,15 +48,16 @@ If that's the case or you have created your custom template structure manually y
 | `"angular"`      | `"igx-ts"` (Angular)      |
 | `"react"`            |  `"es6"`            |
 
-## <a id='table'></a>  Control groups and components
+<a id='control-groups'></a>  
+## Control groups and components
 
 ### Ignite UI for JavaScript
 
 *This table lists the control groups and the components that are available when adding a template for jQuery, React or Ignite UI Angular Wrappers projects.*
 
-| Control Groups  |  Components         |
+| Control Group   |  Components         |
 |-----------------| --------------------|
-| Data Grids	  | 	                |
+| Data Grids      |                     |
 |                 |   Grid              |
 |                 |   Hierarchical Grid |
 |                 |   Tree Grid         |
@@ -74,9 +80,9 @@ If that's the case or you have created your custom template structure manually y
 
 *This table lists the control groups and the components that are available when adding a template for Ignite UI for Angular projects.*
 
-| Control Groups  |     Components      |
+| Control Group   |     Components      |
 |-----------------| --------------------|
-| Grids & Lists	  | 	                |
+| Grids & Lists   |                     |
 |                 |   Grid              |
 |                 |   List              |
 | Layouts         |                     |
@@ -85,13 +91,70 @@ If that's the case or you have created your custom template structure manually y
 | Scheduling      |                     |
 |                 |   Date Picker       |
 
+## Files contents and structure
+
+## Template dependencies
+### Ignite UI for JavaScript
+Templates for jQuery, React or Ignite UI Angular Wrappers projects list their dependencies as a list of Ignite UI for JavaScript widgets they use. For example if the template contains an `igGrid` the dependency would be:
+```json
+"dependencies": ["igGrid"]
+```
+Or if multiple widgets are used, for example in a form with various editors and validation:
+```json
+"dependencies": ["igEditors", "igCombo", "igValidator"]
+```
+
+### Ignite UI for Angular
+As of version **1.3.0**, templates targeting the Ignite UI for Angular project list dependencies as [objects describing modifications that should be made to the root [`NgModule`](https://angular.io/api/core/NgModule) metadata in the main app module (`app.module.ts`). See the [TemplateDependency interface](https://github.com/IgniteUI/igniteui-cli/blob/master/lib/types/TemplateDependency.d.ts):
+
+```json
+"dependencies": [
+  { "import": "IgxAvatarModule", "from": "igniteui-angular/main" },
+  { "import": "HttpClientModule", "from": "@angular/common/http" },
+  { "declare": "SomeComponent", "from": ".."},
+  { "provide": "Service", "from": ".."}
+]
+```
+
+- An **import** entry will both import the module from the package and add it to the `imports` metadata of the main `NgModule`.
+  Can call the `forRoot()` method when importing module if it requires it by setting the `"root"` property to true. For example : 
+  ```json
+  { "import": "IgxGridModule", "from": "igniteui-angular/grid", "root": true }
+  ```
+  Multiple identifiers per import can be requested by providing a comma separated string or a string array:
+  ```json
+  { "import": ["IgxIconModule", "IgxAvatarModule", "IgxBadgeModule", //...
+  ```
+- An **declare** entry will both import the component and add it to the `declarations` metadata of the main `NgModule`.
+
+- An **provide** entry will both import the identifier and add it to the `providers` metadata of the main `NgModule`.
+
+All identifiers can use the [template variables](#template-variables) in their names and file path variables in the `"from"` property.
+For example if a template has the following service file to be provided:
+```
+files/
+├── src/
+│   └── app/
+│      └── __path__/
+|         ├── __name__.component.ts
+|         └── data.service.ts
+template.json
+```
+The service can be added as a dependency using:
+```json
+{ "provide": "$(ClassName)DataService", "from": "./src/app/__path__/data.service.ts" }
+```
+The path will be relatively resolved to the main app module when added.
+
 ## Examples
 
 ### <a id='exampleAutomatically'></a> Create Custom Template Automatically
 The following example demonstrates how to generate a new template containing a grid component that we want to use in our future Ignite UI for Angular projects. We will also update the `template.json` to include it to the list of the available grid templates.
 
-First we need to execute the `generate` command to create our new template. We will use the argument aliases:<br />
-<code>ig g t myTemplate -f=angular -t=igx-ts</code>
+First we need to execute the `generate` command to create our new template. We will use the argument aliases:
+```bash
+ig g t myTemplate -f=angular -t=igx-ts
+```
 
 After our template is generated, we can setup our grid component and when we are done, we need to open the `template.json` file to make the required updates. As we want our new template to appear under the Grid control, which is included inside the 'Grids & Lists' control group, our changes will look like this:<br/>
 `"components": [ "Grid" ]`<br />
