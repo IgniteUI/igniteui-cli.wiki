@@ -12,8 +12,8 @@ After you are done with creating those, there are two steps you need to execute 
 * You need to [configure the `template.json`](#configure)
 
 ## <a id='register'></a> Register custom template into Ignite UI CLI
-In case you have generated your template using the [`generate` command](Generate) the template gets automatically registered into the CLI, unless you have set the `skip-config` flag to false.
-If that's the case or you have created your custom template structure manually you need to use [`config` command](Config) to add the root folder of the custom template as a record to the `customTemplates' property of the config.
+In case you have generated your template using the [`generate` command](Generate) the template gets automatically registered into the CLI, unless you have set the `skip-config` flag.
+If that's the case or you have created your custom template structure manually you need to use [`config` command](Config) to add the root folder of the custom template as a record to the `customTemplates` property of the config.
 ```bash
     ig config add customTemplates <value>
 ```
@@ -22,15 +22,15 @@ If that's the case or you have created your custom template structure manually y
 | Property | Description |
 | ---      | ---         |
 | id       | The id is a string property which should be unique for the framework you want to add the template to. If you add the template to a project using the [`add`](Add) command, you will need to provide this `id` as the first argument. |
-| name | The name is a string property representing the friendly name of the template which will be displayed when using the [ wizard mode ](step-by-step) of the CLI. |
+| name | The name is a string property representing the friendly name of the template which will be displayed when using the [ step by step mode ](step-by-step) of the CLI. |
 | description | The description is a string property describing the purpose of the template. |
 | dependencies | The dependencies is an array of strings (dependencies) - which are used from the CLI to load correct modules for the specific template. |
-| framework | The framework is a string property that defines in what framework the template will be available. Those are the supported frameworks: jQuery, Angular and React. |
+| framework | The framework is a string property that defines in what framework the template will be available. Supported frameworks are: `"jquery"`, `"angular"` and `"react"`. |
 | projectType | The projectType is a string property that defines for what project type the template will be available. You can find all the available controls in the ["Project types" table](#tableProjectTypes). |
-| <a id='components'></a> components | The components is an array of strings (components) - which are used from the CLI to show the template under the correct control it refers to when using the [ wizard mode ](step-by-step). You can find all the available controls in the ["Control groups and components" table](#table) |
-| <a id='controlGroup'></a> controlGroup | The controlGroup is a string property which is used from the CLI to show the template under the correct control group when using the [ wizard mode ](step-by-step). You can find all the available controls in the ["Control groups and components" table](#table). |
-| <a id='listInComponentTemplates'></a> listInComponentTemplates | The listInComponentTemplates is a boolean property which defines if the template will be shown under the selected [control group](#controlGroup) and [component](#components) alongside with the other templates when using the [ wizard mode ](step-by-step). If this is set to `true`, [listInCustomTemplates](#listInCustomTemplates) property should be set to `false`. |
-| <a id='listInCustomTemplates'></a> listInCustomTemplates | The listInComponentTemplates is a boolean property which defines if the template will be shown under the `Views` option, alongside with the other custom templates when using the [ wizard mode ](step-by-step). If this is set to `true`, [listInComponentTemplates](#listInComponentTemplates) property should be set to `false`. |
+| <a id='components'></a> components | The components is an array of strings (components) - which are used from the CLI to show the template under the correct control it refers to when using the [ step by step mode ](step-by-step). You can find all the available controls in the ["Control groups and components" table](#table) |
+| <a id='controlGroup'></a> controlGroup | The controlGroup is a string property which is used from the CLI to show the template under the correct control group when using the [ step by step mode ](step-by-step). You can find all the available controls in the ["Control groups and components" table](#table). |
+| <a id='listInComponentTemplates'></a> listInComponentTemplates | The listInComponentTemplates is a boolean property which defines if the template will be shown under the selected [control group](#controlGroup) and [component](#components) alongside with the other templates when using the [ step by step mode ](step-by-step). If this is set to `true`, [listInCustomTemplates](#listInCustomTemplates) property should be set to `false`. |
+| <a id='listInCustomTemplates'></a> listInCustomTemplates | The listInComponentTemplates is a boolean property which defines if the template will be shown under the `Views` option, alongside with the other custom templates when using the [ step by step mode ](step-by-step). If this is set to `true`, [listInComponentTemplates](#listInComponentTemplates) property should be set to `false`. |
 
 ## <a id='tableProjectTypes'></a> Project types
 
@@ -70,7 +70,7 @@ If that's the case or you have created your custom template structure manually y
 |                 |   Scatter Chart     |
 
 
-### Ignite Ui for Angular
+### Ignite UI for Angular
 
 *This table lists the control groups and the components that are available when adding a template for Ignite UI for Angular projects.*
 
@@ -93,35 +93,34 @@ The following example demonstrates how to generate a new template containing a g
 First we need to execute the `generate` command to create our new template. We will use the argument aliases:<br />
 <code>ig g t myTemplate -f=angular -t=igx-ts</code>
 
-After our template is generated, we can setup our grid component and when we are done, we need to open the `template.json` file to make the required updates. As we want our new template to appear under the Grid control, which is included inside the 'Grids&Lists' control group, our changes will look like this:<br/>
+After our template is generated, we can setup our grid component and when we are done, we need to open the `template.json` file to make the required updates. As we want our new template to appear under the Grid control, which is included inside the 'Grids & Lists' control group, our changes will look like this:<br/>
 `"components": [ "Grid" ]`<br />
-`"controlGroup": "Grids&Lists`<br />
+`"controlGroup": "Grids & Lists"`<br />
 `"listInCustomTemplates": false`<br />
 `"listInComponentTemplates": true`
 
-After executing those steps, when you activate the Ignite UI CLI step by step mode, using the `ig` command, after selecting to create a new Ignite UI for Angular application, you will find your new template under  `Add component > Grids&Lists > Grid`.
+After executing those steps, when you activate the Ignite UI CLI step by step mode, using the `ig` command, after selecting to create a new Ignite UI for Angular application, you will find your new template under  `Add component > Grids & Lists > Grid`.
 
 ### <a id='exampleManually'></a> Create Custom Template Manually
-The following example demonstrates how to genmanually create a new template which contains a grid component. We want to use it in our future React projects. We will also make sure to include it to the list of the available grid templates.
+The following example demonstrates how to manually create a new template which contains a grid component. We want to use it in our future React projects. We will also make sure to include it to the list of the available grid templates.
 
 We need to create a new folder that will contain our custom template. Inside we should create an empty `template.json` file and also a `files` folder that will contain all the files that our template needs. The content of the `files` folder will be copied to your actual project when adding the custom template. 
 
-Open the `template.json` file in a text editor and paste the follwoing setup in it:
-<code> 
- 
-    {
-	"id": "myTemplate",
-	"name": "myTemplate",
-	"description": "This is a React custom template with id: myTemplate",
-	"framework": "react",
-	"projectType": "es6",
-	"components": [ "Grid" ],
-	"controlGroup": "Data Grids",
-	"listInCustomTemplates": false,
-	"listInComponentTemplates": true,
-	"dependencies": [] 
-    }
-</code>
+Open the `template.json` file in a text editor and paste the following setup in it:
+```json
+{
+  "id": "myTemplate",
+  "name": "myTemplate",
+  "description": "This is a React custom template with id: myTemplate",
+  "framework": "react",
+  "projectType": "es6",
+  "components": [ "Grid" ],
+  "controlGroup": "Data Grids",
+  "listInCustomTemplates": false,
+  "listInComponentTemplates": true,
+  "dependencies": [] 
+}
+```
 
 After you save the `template.json` file, you just need to [register your new template into the Ignite UI CLI.](#register). 
 
