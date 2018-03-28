@@ -5,7 +5,7 @@ To automatically create a custom template, use the [`generate`](Generate) comman
 You can find an example of automatically creating a custom template at [the "Examples" section below](#exampleAutomatically).
 
 ### Create Custom Template Manually
-You can create a custom template manually, without using a command (however, using the [`generate`](Generate) command can save you a lot of time) and later register it to the Ignite UI CLI. If you prefer this approach, you need to create and setup a `template.json` file that contains the template's configuration as well as a `files` folder that contains the actual files your template consists of. 
+You can create a custom template manually, without using a command (however, using the [`generate`](Generate) command can save you a lot of time) and later register it to the Ignite UI CLI. If you prefer this approach, you need to create and setup a `template.json` file that contains the template's configuration as well as a `files` folder that contains the actual files your template consists of, see [Files content and structure](#files-content-and-structure)
 
 After you are done with creating those, there are two steps you need to execute in order for your new template to be available when creating a new application using the CLI:
 * You need to [register the custom template](#register) into the Ignite UI CLI
@@ -91,13 +91,53 @@ ig config add customTemplates <value>
 | Scheduling      |                     |
 |                 |   Date Picker       |
 
-## Files contents and structure
+## Files content and structure
 
 ### Template variables
-Template variables are provided by the base template implementations, mostly based around the user-provided name for the template to be generated. Those can be used in content inside the `files` folder with the `$(variable)` format and will be replaced during generation. Generally available throughout are:
-- `name`: Name for the template as provided by the user.
-- `description`: Description of the template from configuration.
-- `cliVersion`: Version of the Ignite UI CLI.
+Template variables are provided by the base template implementations, mostly based around the user-provided name for the template to be generated. Those can be used in content inside the `files` folder with the `$(variable)` format and will be replaced during generation. 
+
+Generally available throughout are:
+
+Variable | Description | Available in project type
+---------|-------------|-------------------------
+`name` | Name for the template as provided by the user. | Generally available
+`description` | Description of the template from configuration. | Generally available
+`cliVersion` | Version of the Ignite UI CLI. | Generally available
+`cssBlock` | A block of link tags referencing required styles. | `js`
+`scriptBlock` | A block of script tags referencing required js files. | `js`
+`ClassName` | Camel case version of the provided name, suitable for use in generated class names. | `es6`, `ig-ts`, `igx-ts`
+`igniteImports` | A set of module import clauses adding required scripts. | `es6`
+`filePrefix` | File name generated based on the provided name. Content equivalent of the path [`name`](#file-path-variables) variable. | `ig-ts`, `igx-ts`
+
+
+### File path variables
+These can be used in the file path, rather than content, with `__variable__` format.
+
+All base implementations except the jQuery `js` type provide: 
+- `path`: Folder name generated based on the provided name. Depends on project setup and framework guidelines.
+
+Additionally, Angular templates (`ig-ts` and `igx-ts` types) provide:
+- `name`: File name generated based on the provided name. Usually in lower case and dash-separated.
+
+## Files structure
+The `files` folder contains all files that will be copied to a project when adding the template.
+```
+files/
+└── <template output files>
+template.json
+```
+All projects have a minimum required structure present (provided automatically when using the `generate` command), while some have additional conditions:
+
+Project type | Minimal `files` structure | File collision*
+-------------|-------------------|---------------
+"js" | An `index.html` file | ❎ 
+"es6" | An `index.js` file under `client/pages/__path__/` | :warning:
+"ig-ts" | An `__name__.component.ts` file under `src/app/components/__path__/` | :warning:
+"igx-ts" |  An `__name__.component.ts` file under `src/app/__path__/` | :warning:
+
+
+**\*** In the jQuery project each templates is added in its own folder, so there's no danger of overriding files. For all other projects, the structure matches the project one from its root. This means a template can create files in multiple folders, including outside its designated one. However, in those cases **validation will be performed for potential file overrides and will fail the add process**. That's why we recommend template files to be kept under a `__path__` folder or created with `__name__` in the file name, to ensure uniqueness.
+
 
 ## Template dependencies
 ### Ignite UI for JavaScript
