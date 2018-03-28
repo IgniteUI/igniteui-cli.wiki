@@ -97,7 +97,7 @@ ig config add customTemplates <value>
 Template variables are provided by the base template implementations, mostly based around the user-provided name for the template to be generated. Those can be used in content inside the `files` folder with the `$(variable)` format and will be replaced during generation. 
 
 Variable | Description | Available in project type
----------|-------------|-------------------------
+---------|-------------|:-------------------------:
 `name` | Name for the template as provided by the user. | Generally available
 `description` | Description of the template from configuration. | Generally available
 `cliVersion` | Version of the Ignite UI CLI. | Generally available
@@ -127,7 +127,7 @@ template.json
 All projects have a minimum required structure present (provided automatically when using the `generate` command), while some have additional conditions:
 
 Project type | Minimal `files` structure | File collision*
--------------|-------------------|---------------
+-------------|-------------------|:---------------:
 "js" | An `index.html` file | ❎ 
 "es6" | An `index.js` file under `client/pages/__path__/` | :warning:
 "ig-ts" | An `__name__.component.ts` file under `src/app/components/__path__/` | :warning:
