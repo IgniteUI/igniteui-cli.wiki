@@ -111,7 +111,9 @@ Or if multiple widgets are used, for example in a form with various editors and 
 ```
 
 ### Ignite UI for Angular
-As of version **1.3.0**, templates targeting the Ignite UI for Angular project list dependencies as [objects describing modifications that should be made to the root [`NgModule`](https://angular.io/api/core/NgModule) metadata in the main app module (`app.module.ts`). See the [TemplateDependency interface](https://github.com/IgniteUI/igniteui-cli/blob/master/lib/types/TemplateDependency.d.ts):
+As of version **1.3.0**, templates targeting the Ignite UI for Angular project list dependencies as objects describing modifications that should be made to the root [`NgModule`](https://angular.io/api/core/NgModule) metadata in the main app module (`app.module.ts`). See the [TemplateDependency interface](https://github.com/IgniteUI/igniteui-cli/blob/master/lib/types/TemplateDependency.d.ts).
+
+This allows templates to import modules from the `igniteui-angular` or `@angular/<..>` packages, declare additional components or add providers.
 
 ```json
 "dependencies": [
