@@ -5,7 +5,7 @@ To automatically create a custom template, use the [`generate`](Generate) comman
 You can find an example of automatically creating a custom template at [the "Examples" section below](#exampleAutomatically).
 
 ### Create Custom Template Manually
-You can create a custom template manually, without using a command (however, using the [`generate`](Generate) command can save you a lot of time) and later register it to the Ignite UI CLI. If you prefer this approach, you need to create and setup a `template.json` file that contains the template's configuration as well as a `files` folder that contains the actual files your template consists of, see [Files content and structure](#files-content-and-structure)
+You can create a custom template manually, without using a command (however, using the [`generate`](Generate) command can save you a lot of time) and later register it to the Ignite UI CLI. If you prefer this approach, you need to create and setup a `template.json` file that contains the template's configuration as well as a `files` folder that contains the actual files your template consists of, see [Files content and structure](#files-content-and-structure).
 
 After you are done with creating those, there are two steps you need to execute in order for your new template to be available when creating a new application using the CLI:
 * You need to [register the custom template](#register) into the Ignite UI CLI
@@ -95,8 +95,6 @@ ig config add customTemplates <value>
 
 ### Template variables
 Template variables are provided by the base template implementations, mostly based around the user-provided name for the template to be generated. Those can be used in content inside the `files` folder with the `$(variable)` format and will be replaced during generation. 
-
-Generally available throughout are:
 
 Variable | Description | Available in project type
 ---------|-------------|-------------------------
