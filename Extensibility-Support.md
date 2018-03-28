@@ -93,6 +93,12 @@ ig config add customTemplates <value>
 
 ## Files contents and structure
 
+### Template variables
+Template variables are provided by the base template implementations, mostly based around the user-provided name for the template to be generated. Those can be used in content inside the `files` folder with the `$(variable)` format and will be replaced during generation. Generally available throughout are:
+- `name`: Name for the template as provided by the user.
+- `description`: Description of the template from configuration.
+- `cliVersion`: Version of the Ignite UI CLI.
+
 ## Template dependencies
 ### Ignite UI for JavaScript
 Templates for jQuery, React or Ignite UI Angular Wrappers projects list their dependencies as a list of Ignite UI for JavaScript widgets they use. For example if the template contains an `igGrid` the dependency would be:
