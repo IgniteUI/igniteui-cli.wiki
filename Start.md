@@ -1,11 +1,11 @@
 # ig start
 
 ## Overview
-`ig start` builds the application and starts a web server.
+`ig start` builds the application, starts a web server and opens the application in the default browser.
 
-| Framework | Port |
-| --- | --- |
-| jQuery | http://localhost:3000/ |
-| Angular Wrappers | http://localhost:3001/ |
-| React | http://localhost:3002/ |
-| Angular | http://localhost:4200/ |
+| Framework | Project type| Port |
+| --- | --- | --- |
+| Angular | Ignite UI for Angular (`igx-ts`) | http://localhost:4200/ |
+|  |  Ignite UI Angular Wrappers (`ig-ts`) | http://localhost:3001/ |
+| jQuery | default (`js`) | http://localhost:3000/ |
+| React | default (`es6`) | http://localhost:3002/ |
