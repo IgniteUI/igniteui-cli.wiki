@@ -28,6 +28,7 @@ ig config add customTemplates <value>
 | name | The name is a string property representing the friendly name of the template which will be displayed when using the [ step by step mode ](step-by-step) of the CLI. |
 | description | The description is a string property describing the purpose of the template. |
 | dependencies | A list of dependencies used from the CLI to load required resources for the specific template. Can be either an array of strings or objects. See [Template dependencies](#template-dependencies) for details. |
+| packages <br> (v1.3.0) | An array of strings with extra packages (beyond default setup) that the Ignite UI CLI should install when the template is added to a project. |
 | framework | The framework is a string property that defines in what framework the template will be available. Supported frameworks are: `"jquery"`, `"angular"` and `"react"`. |
 | projectType | The projectType is a string property that defines for what project type the template will be available. You can find all the available controls in the ["Project types" table](#project-types). |
 | <a id='components'></a> components | The components is an array of strings (components) - which are used from the CLI to show the template under the correct control it refers to when using the [ step by step mode ](step-by-step). You can find all the available controls in the ["Control groups and components" table](#control-groups) |
