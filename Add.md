@@ -13,13 +13,12 @@ The quickstart projects do not support the `add` command, meaning that you canno
     <code>module</code> (alias: <code>-m</code>)
   </p>
   <p>
+    <i>note: module argument is applicable only in Angular projects.</i>
+  </p> 
+  <p>
     Path to the module.ts file, relative to the /src/app/ folder, for the module where the new component should be registered:
   </p>
   <code>ig add grid newCombo --name=myModule/myModule.module.ts</code>
-  <p>
-    <br />
-    <i>note: module argument is applicable only in Angular projects.</i>
-  </p> 
 </details>
 
 ## <a id="ignite-ui-js-templates"></a>Ignite UI for JavaScript templates
