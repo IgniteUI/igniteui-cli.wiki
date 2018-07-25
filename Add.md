@@ -6,6 +6,17 @@
 The `add` command is supported only on existing project created with the Ignite UI CLI. You cannot use the `add` command before creating a project uisng the `new` command or using the step by step guide which is invoked by the `ig` command. 
 The quickstart projects do not support the `add` command, meaning that you cannot add more components than the predefined ones for the given quickstart project.
 
+## Arguments
+<details>
+  <summary>module</summary>
+  <p>
+    <code>module</code> (alias: <code>-m</code>)
+  </p>
+  <p>
+    The path to the module.ts file of the module where the new component should be registered.
+  </p>
+</details>
+
 ## <a id="ignite-ui-js-templates"></a>Ignite UI for JavaScript templates
 Following is a table that demonstrates what Ignite UI for JavaScript templates are available in the supported frameworks:
 
