@@ -75,7 +75,8 @@ Following is a table that demonstrates what Ignite UI for Angular templates are 
 |carousel           | <code>ig add carousel newCarousel</code><details>Basic IgxCarousel.</details>                 |
 |tabs               | <code>ig add tabs newTabs</code><details>Basic IgxTabs.</details>                             |
 |bottom-nav             | <code>ig add bottom-nav newBottomNav</code><details>Three item bottom-nav template.</details>            |
-|<b>Data Entry & Display</b>|                                                                                       |
+|<b>Data Entry & Display</b>|   
+|dropdown           | <code>ig add dropdown newDropDown</code><details>Basic IgxDropDown.</details>                 |                                                                                    
 |input group        | <code>ig add input-group newInputGroup</code><details>Basic IgxInputGroup form view.</details>                 |
 |<b>Scheduling</b>  |                                                                                               |
 |date-picker        | <code>ig add date-picker newDatePicker</code><details>Basic IgxDatePicker.</details>          |
