@@ -70,14 +70,15 @@ Following is a table that demonstrates what Ignite UI for Angular templates are 
 |<b>Grids & Lists</b>        |                                                                                               |
 |grid               |<code>ig add grid newGrid</code><details>Basic template for IgxGrid.</details>                 |
 |awesome-grid       | <code>ig add awesome-grid newAwesomeGrid</code><details>A richer example of IgxGrid.</details>|
-|list               |<code>ig add list newList</code><details>Basic IgxList.</details>                 |
+|list               |<code>ig add list newList</code><details>Basic IgxList.</details>                              |
+|combo              |<code>ig add combo newCombo</code><details>Basic IgxCombo with templating.</details>           |
 |<b>Layouts</b>     |                                                                                               |
 |carousel           | <code>ig add carousel newCarousel</code><details>Basic IgxCarousel.</details>                 |
 |tabs               | <code>ig add tabs newTabs</code><details>Basic IgxTabs.</details>                             |
 |bottom-nav             | <code>ig add bottom-nav newBottomNav</code><details>Three item bottom-nav template.</details>            |
 |<b>Data Entry & Display</b>|   
 |dropdown           | <code>ig add dropdown newDropDown</code><details>Basic IgxDropDown.</details>                 |                                                                                    
-|input group        | <code>ig add input-group newInputGroup</code><details>Basic IgxInputGroup form view.</details>                 |
+|input group        | <code>ig add input-group newInputGroup</code><details>Basic IgxInputGroup form view.</details>|            
 |<b>Interactions</b>|   
 |dialog             | <code>ig add dialog newDialog</code><details>Basic IgxDialog.</details>                       | 
 |<b>Scheduling</b>  |                                                                                               |
