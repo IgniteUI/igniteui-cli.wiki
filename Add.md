@@ -84,3 +84,4 @@ Following is a table that demonstrates what Ignite UI for Angular templates are 
 |<b>Scheduling</b>  |                                                                                               |
 |date-picker        | <code>ig add date-picker newDatePicker</code><details>Basic IgxDatePicker.</details>          |
 |time-picker        | <code>ig add time-picker newTimePicker</code><details>Basic IgxTimePicker.</details>          |
+|calendar           | <code>ig add calendar newCalendar</code><details>IgxCalendar with single selection.</details> |
