@@ -78,6 +78,8 @@ Following is a table that demonstrates what Ignite UI for Angular templates are 
 |<b>Data Entry & Display</b>|   
 |dropdown           | <code>ig add dropdown newDropDown</code><details>Basic IgxDropDown.</details>                 |                                                                                    
 |input group        | <code>ig add input-group newInputGroup</code><details>Basic IgxInputGroup form view.</details>                 |
+|<b>Interactions</b>|   
+|dialog             | <code>ig add dialog newDialog</code><details>Basic IgxDropDown.</details>                     | 
 |<b>Scheduling</b>  |                                                                                               |
 |date-picker        | <code>ig add date-picker newDatePicker</code><details>Basic IgxDatePicker.</details>          |
 |time-picker        | <code>ig add time-picker newTimePicker</code><details>Basic IgxTimePicker.</details>          |
