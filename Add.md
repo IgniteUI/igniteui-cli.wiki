@@ -73,10 +73,12 @@ Following is a table that demonstrates what Ignite UI for Angular templates are 
 |list               |<code>ig add list newList</code><details>Basic IgxList.</details>                              |
 |combo              |<code>ig add combo newCombo</code><details>Basic IgxCombo with templating.</details>           |
 |<b>Charts</b>      |                                                                                               |
-|category chart     | <code>ig add category-chart newCategoryChart</code><details>Basic category chart with chart type selector.</details> 
-|financial chart    | <code>ig add financial-chart newFinancialChart</code><details>Basic financial chart with automatic toolbar and type selection.</details>                 |
+|category chart     | <code>ig add category-chart newCategoryChart</code><details>Basic category chart with chart type selector.</details>| 
+|financial chart    | <code>ig add financial-chart newFinancialChart</code><details>Basic financial chart with automatic toolbar and type selection.</details>|                
 |<b>Gauges</b>|                                                                                                     |
 |bullet graph       |<code>ig add bullet-graph newBulletGraph</code><details>IgxBulletGraph with different animations.</details>|
+|linear gauge       |<code>ig add linear-gauge newLinearGauge</code><details>IgxLinearGauge with different animations.</details>|
+|radial gauge       |<code>ig add radial-gauge newRadialGauge</code><details>IgxRadialGauge with different animations.</details>|
 |<b>Layouts</b>     |                                                                                               |
 |carousel           | <code>ig add carousel newCarousel</code><details>Basic IgxCarousel.</details>                 |
 |tabs               | <code>ig add tabs newTabs</code><details>Basic IgxTabs.</details>                             |
