@@ -69,7 +69,9 @@ Following is a table that demonstrates what Ignite UI for Angular templates are 
 | ----------------- | --------------------------------------------------------------------------------------------  |
 |<b>Grids & Lists</b>|                                                                                              |
 |grid               |<code>ig add grid newGrid</code><details>Basic template for IgxGrid.</details>                 |
-|awesome-grid       | <code>ig add awesome-grid newAwesomeGrid</code><details>A richer example of IgxGrid.</details>|
+|custom-grid        |<code>ig add custom-grid newCustomGrid</code><details>IgxGrid with optional features like sorting, filtering, editing, etc.</details>|
+|grid-summaries     |<code>ig add grid-summaries newGridSummaries</code><details>IgxGrid with summaries feature.</details>|
+|grid-multi-column-headers|<code>ig add grid-multi-column-headers newGridMultiColumnHeaders</code><details>IgxGrid with multiple header columns.</details>                 |
 |list               |<code>ig add list newList</code><details>Basic IgxList.</details>                              |
 |combo              |<code>ig add combo newCombo</code><details>Basic IgxCombo with templating.</details>           |
 |<b>Charts</b>      |                                                                                               |
