@@ -12,3 +12,4 @@ Guidance how to plug in my own authentication logic/service
 ## Research technical notes
 Using OAuth 2.0 to Access Google APIs - https://developers.google.com/identity/protocols/OAuth2
 Firebase - https://angular-templates.io/tutorials/about/firebase-authentication-with-angular
+angular-6-social-login - https://www.npmjs.com/package/angular-6-social-login
