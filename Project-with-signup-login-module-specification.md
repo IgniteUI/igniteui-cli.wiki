@@ -10,4 +10,4 @@ As an end user I want to be able to signup/login when I generate project with au
 Guidance how to complete external logging after I generate my project using the CLI
 Guidance how to plug in my own authentication logic/service
 ## Research technical notes
-
+Using OAuth 2.0 to Access Google APIs - https://developers.google.com/identity/protocols/OAuth2
