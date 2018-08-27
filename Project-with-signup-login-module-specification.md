@@ -11,6 +11,7 @@ Guidance how to complete external logging after I generate my project using the 
 Guidance how to plug in my own authentication logic/service
 ## Research technical notes
 Using OAuth 2.0 to Access Google APIs - https://developers.google.com/identity/protocols/OAuth2
+
 Firebase - https://angular-templates.io/tutorials/about/firebase-authentication-with-angular
 Firebase is not suitable for production applications so we will not use it for our project.
 
