@@ -1,5 +1,5 @@
 ## Objectives
-The purpose of this project type of the CLI is to "scaffold" a project which exposes working (or almost working) sign up/sign in authentication functionality
+The purpose of this project type of the CLI is to "scaffold" a project which exposes a ready to use (that requires minimal settings changes) sign up/sign in authentication functionality.
 
 ## User Stories
 ### Developer
