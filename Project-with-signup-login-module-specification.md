@@ -4,6 +4,13 @@ The purpose of this project type of the CLI is to "scaffold" a project which exp
 ## User Stories
 ### Developer
 As a developer I want to have options to use both external providers (Google, Twitter, Facebook etc. ), and my own authentication logic. I expect the project be functional - which means sign up/login which stores data into "localStorage" for example, as well as easy guidance how I can plug in my own authentication service.
+I want to access the following user information when the user uses Open ID authentication:
+* User Name(s)
+* Email
+* Provider (Google, Facebook, Twitter)
+* User ID
+* Access Token
+* Image URL
 ### End User
 As an end user I want to be able to signup/login when I generate project with authentication enabled.
 ## Documentation
