@@ -15,8 +15,9 @@ You can select an authentication project either when going through the Step by s
 
 Or though the new command:
 
-bash
+```bash
 ig new "Auth Project" --framework=angular --type=igx-ts --template=side-nav-auth
+```
 
 ### Description
 This template builds upon the Side Navigation default and adds a profile page and a login section to the app's nav bar that will display a login button or an avatar of the logged in user:
