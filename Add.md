@@ -72,7 +72,8 @@ Following is a table that demonstrates what Ignite UI for Angular templates are 
 |grid-batch-editing |<code>ig add grid-batch-editing newGridBatchEditing</code><details>Sample IgxGrid with batch editing.</details>                 |
 |custom-grid        |<code>ig add custom-grid newCustomGrid</code><details>IgxGrid with optional features like sorting, filtering, editing, etc.</details>|
 |grid-summaries     |<code>ig add grid-summaries newGridSummaries</code><details>IgxGrid with summaries feature.</details>|
-|grid-multi-column-headers|<code>ig add grid-multi-column-headers newGridMultiColumnHeaders</code><details>IgxGrid with multiple header columns.</details>                 |
+|grid-multi-column-headers|<code>ig add grid-multi-column-headers newGridMultiColumnHeaders</code><details>IgxGrid with multiple header columns.</details>
+|tree grid          |<code>ig add custom-tree-grid newCustomTreeGrid</code><details>IgxTreeGrid with optional features like sorting, filtering, row editing, etc.</details>                              |       
 |list               |<code>ig add list newList</code><details>Basic IgxList.</details>                              |
 |combo              |<code>ig add combo newCombo</code><details>Basic IgxCombo with templating.</details>           |
 |<b>Charts</b>      |                                                                                               |
@@ -87,10 +88,12 @@ Following is a table that demonstrates what Ignite UI for Angular templates are 
 |tabs               | <code>ig add tabs newTabs</code><details>Basic IgxTabs.</details>                             |
 |bottom-nav         | <code>ig add bottom-nav newBottomNav</code><details>Three item bottom-nav template.</details> |          
 |<b>Data Entry & Display</b>|   
-|dropdown           | <code>ig add dropdown newDropDown</code><details>Basic IgxDropDown.</details>                 |                                                                                    
+|chip               | <code>ig add chip newChip</code><details>Basic IgxChip.</details>                             |
+|dropdown           | <code>ig add dropdown newDropDown</code><details>Basic IgxDropDown.</details>                 |                                                                                     
 |input group        | <code>ig add input-group newInputGroup</code><details>Basic IgxInputGroup form view.</details>|            
 |<b>Interactions</b>|   
 |dialog             | <code>ig add dialog newDialog</code><details>Basic IgxDialog.</details>                       | 
+|tooltip            | <code>ig add tooltip newTooltip</code><details>A fully customizable tooltip.</details>        |
 |<b>Scheduling</b>  |                                                                                               |
 |date-picker        | <code>ig add date-picker newDatePicker</code><details>Basic IgxDatePicker.</details>          |
 |time-picker        | <code>ig add time-picker newTimePicker</code><details>Basic IgxTimePicker.</details>          |
