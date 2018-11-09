@@ -1,4 +1,4 @@
-<p align="right">Introduced in Ignite UI CLI <strong>v2.2.0</strong></p>
+<p align="right">Introduced in Ignite UI CLI <strong>v3.0.0</strong></p>
 
 ## Overview
 
