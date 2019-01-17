@@ -59,6 +59,24 @@ Keep in mind that creating a new application inside an existing application is n
   </p>
 </details>
 
+<details>
+  <summary>template</summary>
+  <p>
+    <code>--template</code>
+  </p>
+  <p>
+    Use this option if there are different project templates for a specific framework type. 
+    Currently this option is available only for Ignite UI for Angular igx-ts project types. The possible values are as it follows:
+ 
+| template id | template description |
+| --- | --- |
+| empty-project | Project structure with routing and a home page |
+| side-nav | Project structure with side navigation drawer |
+| side-nav-auth | Side navigation project extended with user authentication module |
+
+  </p>
+</details>
+
 ### <a id="ignite-ui-js"></a>Creating Ignite UI for JavaScript applications
 To create an application that is configured to use the Ignite UI for JavaScript controls, you need to provide the desired framework you want to work with as an argument. Following are examples of how to use the `new` command to create an Ignite UI for JavaScript applications in all supported frameworks:<br/>
 
@@ -73,4 +91,4 @@ To create an application that is configured to use the Ignite UI for Angular con
 
 | Framework | Command |
 | --- | --- |
-| Angular    | <code>ig new newIgniteUIAngular --framework=angular --type=igx-ts</code><details><b>Using aliases: </b><code>ig new newIgniteUIAngular -f=angular -t=igx-ts</code></details> |
+| Angular    | <code>ig new newIgniteUIAngular --framework=angular --type=igx-ts --template=side-nav</code><details><b>Using aliases: </b><code>ig new newIgniteUIAngular -f=angular -t=igx-ts --template=side-nav</code></details> |
