@@ -2,3 +2,4 @@
 * [Generate new project](new)
 * [Add views](add)
 * [Step by step mode](step-by-step)
+* [Angular Authentication Project Template](angular-authentication-project-template)
