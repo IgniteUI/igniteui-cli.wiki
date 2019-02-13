@@ -4,7 +4,7 @@
 `ig new [name]` creates a new Ignite UI application.
 
 Using the `new` command, you can create a new jQuery, Angular or React application.
-The application will be configured to use either [Ignite UI for JavaScript](#ignite-ui-js) or [Ignite UI for Angular](#ignite-ui-ng) controls.
+The application will be configured to use either [Ignite UI for JavaScript](#ignite-ui-js), [Ignite UI for React](#ignite-ui-react) or [Ignite UI for Angular](#ignite-ui-ng) controls.
 The new application is created in a directory of the same name.
 Keep in mind that creating a new application inside an existing application is not supported.
 
@@ -85,6 +85,13 @@ To create an application that is configured to use the Ignite UI for JavaScript 
 | jQuery    | <code>ig new newIgniteUIjQuery</code><details>jQuery is the default choice so you do not need to provide the "framework" argument.</details>|
 | React    |  <code>ig new newIgniteUIReact --framework=react</code><details><b>Using aliases: </b><code>ig new newIgniteUIReact -f=react</code></details> |
 | Angular Wrappers  | <code>ig new newIgniteUIAngular --framework=angular --type=ig-ts</code><details><b>Using aliases: </b><code>ig new newIgniteUIAngular -f=angular -t=ig-ts</code></details> |
+
+### <a id="ignite-ui-react"></a>Creating Ignite UI for React applications
+To create an application that is configured to use the Ignite UI for React controls, you need to provide the desired framework (`--framework=react`) you want, as well as the type of the project (`--type=igr-es6`). The following is an examples of how to use the `new` command to create an Ignite UI for React application:<br/>
+
+| Framework | Command |
+| --------- | ------- |
+| React    | <code>ig new newIgniteUIReact --framework=react --type=igr-es6</code><details>To create a project using React components, be sure to type `--type=igr-es6`. Omitting this will create a project that uses the IgniteUI for Javascript React Wrappers.</details>|
 
 ### <a id="ignite-ui-ng"></a>Creating Ignite UI for Angular applications
 To create an application that is configured to use the Ignite UI for Angular controls, you need to provide "igx-ts" as your  project type argument.<br/>
