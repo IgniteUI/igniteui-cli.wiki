@@ -97,4 +97,21 @@ Following is a table that demonstrates what Ignite UI for Angular templates are 
 |<b>Scheduling</b>  |                                                                                               |
 |date-picker        | <code>ig add date-picker newDatePicker</code><details>Basic IgxDatePicker.</details>          |
 |time-picker        | <code>ig add time-picker newTimePicker</code><details>Basic IgxTimePicker.</details>          |
-|calendar           | <code>ig add calendar newCalendar</code><details>IgxCalendar with single selection.</details> |A
+|calendar           | <code>ig add calendar newCalendar</code><details>IgxCalendar with single selection.</details> |
+
+## Ignite UI for React templates
+Following is a table that demonstrates what Ignite UI for React templates are available:
+
+| Template          |  Code and description                                                                         |
+| ----------------- | --------------------------------------------------------------------------------------------  |
+|<b>Grids & Lists</b>|                                                                                              |
+|grid               |<code>ig add grid newGrid</code><details>Basic template for IgxGrid.</details>                 |
+|<b>Charts</b>      |                                                                                               |
+|category chart     | <code>ig add category-chart newCategoryChart</code><details>Basic category chart.</details>| 
+|financial chart    | <code>ig add financial-chart newFinancialChart</code><details>Basic financial chart with automatic toolbar.</details>|
+|doughnut chart    | <code>ig add doughnut-chart newDoughnutChart</code><details>Basic doughnut chart with legend.</details>|  
+|pie chart    | <code>ig add pie-chart newPieChart</code><details>Basic pie chart with legend.</details>|                
+|<b>Gauges</b>|                                                                                                     |
+|bullet graph       |<code>ig add bullet-graph newBulletGraph</code><details>Basic IgrBulletGraph template.</details>|
+|linear gauge       |<code>ig add linear-gauge newLinearGauge</code><details>Basic IgrLinearGauge template.</details>|
+|radial gauge       |<code>ig add radial-gauge newRadialGauge</code><details>Basic IgrRadialGauge template.</details>|
