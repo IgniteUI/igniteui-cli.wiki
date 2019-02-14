@@ -99,7 +99,7 @@ Following is a table that demonstrates what Ignite UI for Angular templates are 
 |time-picker        | <code>ig add time-picker newTimePicker</code><details>Basic IgxTimePicker.</details>          |
 |calendar           | <code>ig add calendar newCalendar</code><details>IgxCalendar with single selection.</details> |
 
-## Ignite UI for React templates
+## Ignite UI for React templates (v4.0.0)
 Following is a table that demonstrates what Ignite UI for React templates are available:
 
 | Template          |  Code and description                                                                         |
