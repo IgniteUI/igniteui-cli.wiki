@@ -52,7 +52,7 @@ Keep in mind that creating a new application inside an existing application is n
 <details>
   <summary>skip-git</summary>
   <p>
-    <code>--skip-git</code> (alias: <code>-sg</code>)
+    <code>--skip-git</code> (alias: <code>--sg</code>)
   </p>
   <p>
     When this option is used, the automatic repository initialization with Git will be skipped. If the option is omitted, then the global <a href="config">skipGit</a> configuration property is used.
@@ -60,7 +60,17 @@ Keep in mind that creating a new application inside an existing application is n
 </details>
 
 <details>
-  <summary>template</summary>
+  <summary>skip-install <span align="right"><strong>(v4.0.0)</strong></span></summary>
+  <p>
+    <code>--skip-install</code> (alias: <code>--si</code>)
+  </p>
+  <p>
+    Since v4.0.0 the <code>ig new</code> command will install package dependencies when the project is created. Passing this flag will skip the initial installation.
+  </p>
+</details>
+
+<details>
+  <summary>template <span align="right"><strong>(v3.0.0)</strong></span></summary>
   <p>
     <code>--template</code>
   </p>
@@ -83,7 +93,7 @@ To create an application that is configured to use the Ignite UI for JavaScript 
 | Framework | Command |
 | --------- | ------- |
 | jQuery    | <code>ig new newIgniteUIjQuery</code><details>jQuery is the default choice so you do not need to provide the "framework" argument.</details>|
-| React    |  <code>ig new newIgniteUIReact --framework=react</code><details><b>Using aliases: </b><code>ig new newIgniteUIReact -f=react</code></details> |
+| React Wrappers |  <code>ig new newIgniteUIReact --framework=react</code><details><b>Using aliases: </b><code>ig new newIgniteUIReact -f=react</code></details> |
 | Angular Wrappers  | <code>ig new newIgniteUIAngular --framework=angular --type=ig-ts</code><details><b>Using aliases: </b><code>ig new newIgniteUIAngular -f=angular -t=ig-ts</code></details> |
 
 ### <a id="ignite-ui-react"></a>Creating Ignite UI for React applications (v4.0.0)
