@@ -21,4 +21,5 @@
 | Angular | Ignite UI for Angular (`igx-ts`) | http://localhost:4200/ | <code>ig start --port=1234</code><details><b>Using aliases: </b><code>ig start -p=1234</code> |
 |  |  Ignite UI Angular Wrappers (`ig-ts`) | http://localhost:3001/ |  <code>ig start --port=1234</code><details><b>Using aliases: </b><code>ig start -p=1234</code> |
 | jQuery | default (`js`) | http://localhost:3000/ |  <code>ig start --port=1234</code><details><b>Using aliases: </b><code>ig start -p=1234</code> |
-| React | default (`es6`) | http://localhost:3002/ |  <code>ig start --port=1234</code><details><b>Using aliases: </b><code>ig start -p=1234</code> |
+| React | Ignite UI React Wrappers (`es6`) | http://localhost:3002/ |  <code>ig start --port=1234</code><details><b>Using aliases: </b><code>ig start -p=1234</code> |
+|  | Ignite UI for React (`igr-es6`) <br> Introduced in Ignite UI CLI <strong>v4.0.0</strong> | http://localhost:3003/ |  <code>ig start --port=1234</code><details><b>Using aliases: </b><code>ig start -p=1234</code> |
