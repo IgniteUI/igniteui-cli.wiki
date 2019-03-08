@@ -89,7 +89,10 @@ Following is a table that demonstrates what Ignite UI for Angular templates are 
 |bottom-nav         | <code>ig add bottom-nav newBottomNav</code><details>Three item bottom-nav template.</details> |          
 |<b>Data Entry & Display</b>|   
 |chip               | <code>ig add chip newChip</code><details>Basic IgxChip.</details>                             |
-|dropdown           | <code>ig add dropdown newDropDown</code><details>Basic IgxDropDown.</details>                 |                                                                                     
+|dropdown           | <code>ig add dropdown newDropDown</code><details>Basic IgxDropDown.</details>                 |  
+|select (v4.1.0)    | <code>ig add select newSelect</code><details>Basic IgxSelect.</details>|       
+|select (v4.1.0)    | <code>ig add select-groups newGroupsSelect</code><details>Select With Groups.</details>       |       
+|select (v4.1.0)    | <code>ig add select-in-form newFormSelect</code><details>IgxSelect in a form.</details>       |                                                                           
 |input group        | <code>ig add input-group newInputGroup</code><details>Basic IgxInputGroup form view.</details>|            
 |<b>Interactions</b>|   
 |dialog             | <code>ig add dialog newDialog</code><details>Basic IgxDialog.</details>                       | 
