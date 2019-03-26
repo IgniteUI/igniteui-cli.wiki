@@ -30,9 +30,11 @@ To list all templates for specific framework run `list` outside a project folder
 | Framework | Code                                    |
 | --------- | --------------------------------------- |
 | jQuery    |  <code>ig list</code><details><b>Using aliases: </b><code>ig l</code><br/>jQuery is the default choice so you do not need to provide the "framework" and "type" arguments.</details>|
-| React     | <code>ig list --framework=react --type=es6</code><details><b>Using aliases: </b><code>ig l -f=react -t=es6</code>|
-| Angular Wrappers | <code>ig list --framework=angular --type=ig-ts</code><details><b>Using aliases: </b><code>ig l -f=angular -t=ig-ts</code>|
 | Angular | <code>ig list --framework=angular --type=igx-ts</code><details><b>Using aliases: </b><code>ig l -f=angular -t=igx-ts</code>|
+| React     | <code>ig list --framework=react --type=igr-es6</code><details><b>Using aliases: </b><code>ig l -f=react -t=igr-es6</code>|
+| Angular Wrappers | <code>ig list --framework=angular --type=ig-ts</code><details><b>Using aliases: </b><code>ig l -f=angular -t=ig-ts</code>|
+| React Wrappers    | <code>ig list --framework=react --type=es6</code><details><b>Using aliases: </b><code>ig l -f=react -t=es6</code>|
+
 
 ### Listing all templates for specific project
 To list all templates for specific project run `list` from the project folder:\
