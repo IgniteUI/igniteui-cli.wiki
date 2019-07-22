@@ -20,6 +20,15 @@ The quickstart projects do not support the `add` command, meaning that you canno
   </p>
   <code>ig add grid newCombo --name=myModule/myModule.module.ts</code>
 </details>
+<details>
+  <summary>skip-route <span align="right"><strong>(v3.2.0)</strong></span></summary>
+  <p>
+    <code>--skip-route</code> (alias: <code>-srk</code>)
+  </p>
+  <p>
+    Don't auto-generate am app navigation route for the new component
+  </p>
+</details>
 
 ## <a id="ignite-ui-js-templates"></a>Ignite UI for JavaScript templates
 Following is a table that demonstrates what Ignite UI for JavaScript templates are available in the supported frameworks:
