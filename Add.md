@@ -18,7 +18,7 @@ The quickstart projects do not support the `add` command, meaning that you canno
   <p>
     Path to the module.ts file, relative to the /src/app/ folder, for the module where the new component should be registered:
   </p>
-  <code>ig add grid newCombo --name=myModule/myModule.module.ts</code>
+  <code>ig add grid newCombo --module=myModule/myModule.module.ts</code>
 </details>
 <details>
   <summary>skip-route <span align="right"><strong>(v3.2.0)</strong></span></summary>
