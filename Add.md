@@ -3,7 +3,7 @@
 ## Overview
 `ig add [template] [name]` adds a template by its ID and providing a name.
 
-The `add` command is supported only on existing project created with the Ignite UI CLI. You cannot use the `add` command before creating a project uisng the `new` command or using the step by step guide which is invoked by the `ig` command. 
+The `add` command is supported on existing project created with the Ignite UI CLI. You cannot use the `add` command before creating a project using the `new` command or using the step by step guide which is invoked by the `ig` command. Another way to use the `add` command is in a project created with the Angular CLI but only after executing `ng add igniteui-angular` which will add the Ignite UI CLI to the project. 
 The quickstart projects do not support the `add` command, meaning that you cannot add more components than the predefined ones for the given quickstart project.
 
 ## Arguments
