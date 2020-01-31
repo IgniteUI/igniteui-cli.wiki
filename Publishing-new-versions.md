@@ -28,7 +28,13 @@ The next steps of the publish process are executed on your local repo instance.
 
 ### Run version script
 
-When you need to publish a new version, first thing you need to do is run our `release` script:
+When you need to publish a new version, first thing you need to do is to build the project:
+
+```bash
+yarn run build
+```
+
+Then you need to run our `release` script:
 
 ```bash
 yarn run release [%version%]
