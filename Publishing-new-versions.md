@@ -89,7 +89,7 @@ In the form, fill out the fields as follows:
  - **Target** - `vNext` branch
  - **Tag version** - the latest tag. An autocomplete menu will show up once you start typing, choose the appropriate version from there, to avoid typos.
  - **Release title** - copy the tag version
- - **Release message** - leave blank
+ - **Release message** - Take changelog part, related to that release
  - **Pre-release** - mark the checkbox accordingly - if the version tag is `alpha`, `beta`, `rc`, etc., mark it as a pre-release. If not - leave blank.
 
 Verify that all of the fields are properly filled out, then hit **Publish release**.
