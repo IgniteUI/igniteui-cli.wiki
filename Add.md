@@ -95,7 +95,8 @@ Following is a table that demonstrates what Ignite UI for Angular templates are 
 |<b>Layouts</b>     |                                                                                               |
 |carousel           | <code>ig add carousel newCarousel</code><details>Basic IgxCarousel.</details>                 |
 |tabs               | <code>ig add tabs newTabs</code><details>Basic IgxTabs.</details>                             |
-|bottom-nav         | <code>ig add bottom-nav newBottomNav</code><details>Three item bottom-nav template.</details> |          
+|bottom-nav         | <code>ig add bottom-nav newBottomNav</code><details>Three item bottom-nav template.</details> | 
+|dock-manager       | <code>ig add dock-manager newDockManager</code><details>A dock-manager with nine content slots.</details> |         
 |<b>Data Entry & Display</b>|   
 |chip               | <code>ig add chip newChip</code><details>Basic IgxChip.</details>                             |
 |dropdown           | <code>ig add dropdown newDropDown</code><details>Basic IgxDropDown.</details>                 |  
