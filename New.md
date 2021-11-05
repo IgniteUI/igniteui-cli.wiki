@@ -109,3 +109,10 @@ To create an application that is configured to use the Ignite UI for Angular con
 | Framework | Command |
 | --- | --- |
 | Angular    | <code>ig new newIgniteUIAngular --framework=angular --type=igx-ts --template=side-nav</code><details><b>Using aliases: </b><code>ig new newIgniteUIAngular -f=angular -t=igx-ts --template=side-nav</code></details> |
+
+### <a id="ignite-ui-ng"></a>Creating Ignite UI for Web Components applications
+To create an application that is configured to use the Ignite UI for Web Components controls, you need to you need to execute the following command:<br/>
+
+| Framework | Command |
+| --- | --- |
+| Web Components    | <code>ig new newIgniteUIWebComponents --framework=webcomponents</code><details><b>Using aliases: </b><code>ig new newIgniteUIAngular -f=webcomponents</code></details> |
