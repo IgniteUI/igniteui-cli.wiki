@@ -58,15 +58,33 @@ ng new
 
  > Note: Use SCSS for styling
 
-## `@igniteui/angular-schematics`
+In order to test properly `ng-add schematic` the `igniteui-angular` beta package should have reference to the alpha/beta/rc package of `@igniteui/angular-schematics`. In that case `igniteui-angular@13.1.0-beta.0` have reference to the `@igniteui/angular-schematics@13.0.905-beta.0`. Then you can run:
 
 ```
-npm i -g @igniteui/angular-schematics
+ng add igniteui-angular@13.1.0-beta.0
 ```
+
+If everything is successful then you can a component or a scenario, following this [topic](https://www.infragistics.com/products/ignite-ui-angular/angular/components/general/cli/component-templates):
+
+```
+ng g @igniteui/angular-schematics:component grid newGrid
+```
+
+## `@igniteui/angular-schematics`
+
+When you have tagged a version of the CLI, then it also produces a package for the [`@igniteui/angular-schematics`](https://www.npmjs.com/package/@igniteui/angular-schematics/v/13.0.905-beta.0)
+
+```
+npm i -g @igniteui/angular-schematics@13.0.905-beta.0
+```
+and create a project with the schematic.
 
 ```
 ng new --collection="@igniteui/angular-schematics"
 ```
+
+Then you can follow the wizard and generate a project with some scenarios and components and validate with the checklist.
+
 
 # Testing CodeGen with the new version
 
