@@ -1,5 +1,5 @@
- - CLI
-   - Angular
+ - [CLI](#cli)
+   - [Angular](#angular)
      - Wizard
      - Commands
    - Other frameworks
