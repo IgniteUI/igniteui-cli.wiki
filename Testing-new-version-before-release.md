@@ -2,13 +2,17 @@
 
 Let's say that we have alpha/beta/rc tagged in the CLI - e.g. [9.0.5-beta.0](https://github.com/IgniteUI/igniteui-cli/releases/tag/v9.0.5-beta.0). 
 
-> Note: To release package follow the [publishing new version](https://github.com/IgniteUI/igniteui-cli/wiki/publishing-new-versions) topic
+> Note: To release package follow the [publishing new version](https://github.com/IgniteUI/igniteui-cli/wiki/publishing-new-versions) topic, just release alpha/beta/rc instead of official version. 
 
 ```
 npm i igniteui-cli@9.0.5-beta.0
 ```
 
-From there on you can follow the [Getting Started with Ignite UI CLI](https://www.infragistics.com/products/ignite-ui-angular/angular/components/general/cli/getting-started-with-cli) topic and test the generated Angular projects.
+We used to follow the [Getting Started with Ignite UI CLI](https://www.infragistics.com/products/ignite-ui-angular/angular/components/general/cli/getting-started-with-cli) topic and test the generated Angular projects. However, here is a more detailed list of what should be generated and what should be tested at the end of the day. The next sections cover testing Angular project. The same testing should be valid for other technologies if the release is specific for them, or when we have a major release. The common case is to test Angular project because it is used by CodeGen.
+
+## Angular
+
+### Wizard
 
 Using the wizard (step by step prompt):
  - empty project
@@ -16,13 +20,15 @@ Using the wizard (step by step prompt):
  - a project with a component or scenario with login and custom theme.
  - authentication project
 
+### Commands
+
 Using commands from the topic [Getting Started with Ignite UI CLI](https://www.infragistics.com/products/ignite-ui-angular/angular/components/general/cli/getting-started-with-cli):
  - empty new project
  - at least adding one component and one scenario (testing all the components with the wizard above will guarantee properly generation for other components)
  - authentication project
  - when there is a major release it is good to test both free and licensed packages.
 
-For other projects like angular wrappers, react, react wrappers and web-components testing should be generating a project with all the components.
+### Checklist
 
 When a project is generated you need to test the following:
  - console errors (for a project with all the components you need to navigate through all the samples)
@@ -34,8 +40,36 @@ For the above, you can use the VS Code `npm scripts` window in the Explorer tab 
 
 ![](https://i.ibb.co/3h01kMQ/npm-script.png)
 
+## Other frameworks
 
+For other projects like angular wrappers, react, react wrappers and web-components testing should be generating a project with all the components and again following the checklist.
 
-# Testing schematics
+# Testing schematics for Angular
+
+## `igniteui-angular` - `ng-add`
+
+Testing `ng-add` schematic for the `igniteui-angular`. This is our only `schematic` that is in the `igniteui-angular` project. Others are in the `@igniteui/angular-schematics`.
+
+In order to test `ng-add` schematic you need to have a project (it may be empty), created with Anagular CLI (`npm install -g @angular/cli`)
+
+```
+ng new 
+```
+
+ > Note: Use SCSS for styling
+
+## `@igniteui/angular-schematics`
+
+```
+npm i -g @igniteui/angular-schematics
+```
+
+```
+ng new --collection="@igniteui/angular-schematics"
+```
 
 # Testing CodeGen with the new version
+
+```
+ng new test-proj-codegen --collection=@igniteui/angular-schematics --theme=Custom --template=side-nav --skipInstall=true
+```
