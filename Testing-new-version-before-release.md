@@ -5,8 +5,8 @@
    - [Other frameworks](#other-frameworks)
  - [Schematics for Angular](#schematics-for-angular)
    - [`igniteui-angular` & `ng-add` schematic](#igniteui-angular---ng-add)
-   - `@igniteui/angular-schematics` & other schematics
- - CodeGen
+   - [`@igniteui/angular-schematics` & other schematics](#igniteuiangular-schematics)
+ - [CodeGen](#codegen)
 
 # CLI
 
