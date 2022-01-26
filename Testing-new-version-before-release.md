@@ -1,8 +1,8 @@
  - [CLI](#cli)
    - [Angular](#angular)
-     - Wizard
-     - Commands
-   - Other frameworks
+     - [Wizard](#wizard)
+     - [Commands](#commands)
+   - [Other frameworks](#other frameworks)
  - Schematics for Angular
    - `igniteui-angular` & `ng-add` schematic
    - `@igniteui/angular-schematics` & other schematics
