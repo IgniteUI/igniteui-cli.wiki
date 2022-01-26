@@ -58,7 +58,7 @@ ng new
 
  > Note: Use SCSS for styling
 
-In order to test properly `ng-add schematic` the `igniteui-angular` beta package should have reference to the alpha/beta/rc package of `@igniteui/angular-schematics`. In that case `igniteui-angular@13.1.0-beta.0` have reference to the `@igniteui/angular-schematics@13.0.905-beta.0`. Then you can run:
+In order to test properly `ng-add schematic` the `igniteui-angular` beta package should have reference to the alpha/beta/rc package of `@igniteui/angular-schematics`. In that case `igniteui-angular@13.1.0-beta.0` have reference to the [`@igniteui/angular-schematics@13.0.905-beta.0`](https://www.infragistics.com/products/ignite-ui-angular/angular/components/general/cli/component-templates). Then you can run:
 
 ```
 ng add igniteui-angular@13.1.0-beta.0
