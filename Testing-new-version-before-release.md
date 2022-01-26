@@ -1,3 +1,13 @@
+ - CLI
+   - Angular
+     - Wizard
+     - Commands
+   - Other frameworks
+ - Schematics for Angular
+   - `igniteui-angular` & `ng-add` schematic
+   - `@igniteui/angular-schematics` & other schematics
+ - CodeGen
+
 # CLI
 
 Let's say that we have alpha/beta/rc tagged in the CLI - e.g. [9.0.5-beta.0](https://github.com/IgniteUI/igniteui-cli/releases/tag/v9.0.5-beta.0). 
