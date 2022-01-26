@@ -1,4 +1,4 @@
-# Testing CLI
+# CLI
 
 Let's say that we have alpha/beta/rc tagged in the CLI - e.g. [9.0.5-beta.0](https://github.com/IgniteUI/igniteui-cli/releases/tag/v9.0.5-beta.0). 
 
@@ -44,7 +44,7 @@ For the above, you can use the VS Code `npm scripts` window in the Explorer tab 
 
 For other projects like angular wrappers, react, react wrappers and web-components testing should be generating a project with all the components and again following the checklist.
 
-# Testing schematics for Angular
+# Schematics for Angular
 
 ## `igniteui-angular` - `ng-add`
 
@@ -86,7 +86,7 @@ ng new --collection="@igniteui/angular-schematics"
 Then you can follow the wizard and generate a project with some scenarios and components and validate with the checklist.
 
 
-# Testing CodeGen with the new version
+# CodeGen
 
 ```
 ng new test-proj-codegen --collection=@igniteui/angular-schematics --theme=Custom --template=side-nav --skipInstall=true
