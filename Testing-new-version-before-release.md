@@ -3,8 +3,8 @@
      - [Wizard](#wizard)
      - [Commands](#commands)
    - [Other frameworks](#other-frameworks)
- - [Schematics for Angular](#)
-   - `igniteui-angular` & `ng-add` schematic
+ - [Schematics for Angular](#schematics-for-angular)
+   - [`igniteui-angular` & `ng-add` schematic](#igniteui-angular---ng-add)
    - `@igniteui/angular-schematics` & other schematics
  - CodeGen
 
