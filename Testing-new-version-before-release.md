@@ -118,9 +118,9 @@ The following will ensure that creating a project will not fail, however it cann
 
 In some of the cases, it is also needed to update the packages in the codegen schematics project, like it is in this [PR](https://infragistics.visualstudio.com/CodeGen/_git/CodeGen/pullrequest/5798?_a=files)
 
-> Note: In the above PR, the change from angular 13.0 to 13.1, brings upgrade of typescript from 4.4 to 4.5. The latter means some [significant changes](https://github.com/IgniteUI/igniteui-cli/issues/944) in the CLI and schmeatics that will come in igniteui-cli@9.0.5, and therefore in `@igniteui/angular-schematics@13.0.905-beta.0`. At the same time updating the codegen schematics project is also recommended and done in the PR above.
+> Note: In the above PR, the change from angular 13.0 to 13.1, brings an upgrade of typescript from 4.4 to 4.5. The latter means some [significant changes](https://github.com/IgniteUI/igniteui-cli/issues/944) in the CLI and schematics that will come in igniteui-cli@9.0.5, and therefore in `@igniteui/angular-schematics@13.0.905-beta.0`. At the same time updating the codegen schematics project is also recommended and done in the PR above.
 
 ## Deploy PR to CodeGen test environment
 
-Go to [Test](https://infragistics.visualstudio.com/CodeGen/_release?_a=releases&view=mine&definitionId=7) release in CodeGen project and deploy from the current [PR](https://infragistics.visualstudio.com/CodeGen/_git/CodeGen/pullrequest/5798?_a=files) with the schematics update.
+Go to [Test](https://infragistics.visualstudio.com/CodeGen/_release?_a=releases&view=mine&definitionId=7) release in CodeGen project and deploy CI build to run against the [PR](https://infragistics.visualstudio.com/CodeGen/_git/CodeGen/pullrequest/5798?_a=files) with the schematics update. You can find the [CI build here](https://infragistics.visualstudio.com/CodeGen/_build?definitionId=38). If the PR is not targeted against master or vNext you will need to manually trigger CI build from the current branch.
 
