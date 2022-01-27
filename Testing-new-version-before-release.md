@@ -120,7 +120,11 @@ In some of the cases, it is also needed to update the packages in the codegen sc
 
 > Note: In the above PR, the change from angular 13.0 to 13.1, brings an upgrade of typescript from 4.4 to 4.5. The latter means some [significant changes](https://github.com/IgniteUI/igniteui-cli/issues/944) in the CLI and schematics that will come in igniteui-cli@9.0.5, and therefore in `@igniteui/angular-schematics@13.0.905-beta.0`. At the same time updating the codegen schematics project is also recommended and done in the PR above.
 
-## Deploy PR to CodeGen test environment
+## Deploy PR to CodeGen DEV environment
 
-Go to [Test](https://infragistics.visualstudio.com/CodeGen/_release?_a=releases&view=mine&definitionId=7) release in CodeGen project and deploy CI build to run against the [PR](https://infragistics.visualstudio.com/CodeGen/_git/CodeGen/pullrequest/5798?_a=files) with the schematics update. You can find the [CI build here](https://infragistics.visualstudio.com/CodeGen/_build?definitionId=38). If the PR is not targeted against master or vNext you will need to manually trigger CI build from the current branch.
+Go to [Dev](https://infragistics.visualstudio.com/CodeGen/_release?_a=releases&view=mine&definitionId=1) release in CodeGen project and deploy CI build to run against the [PR](https://infragistics.visualstudio.com/CodeGen/_git/CodeGen/pullrequest/5798?_a=files) with the schematics update. You can find the [CI build here](https://infragistics.visualstudio.com/CodeGen/_build?definitionId=38). Then you can use the App Builder [dev](https://appbuilder-dev.indigo.design/) and test all default apps, using the same checklist as the one above.
+
+If it is not possible to do the above you can always test the PR locally or deploy to [Test](https://infragistics.visualstudio.com/CodeGen/_release?_a=releases&view=mine&definitionId=7) release in CodeGen, instead of DEV.
+
+If the PR is not targeted against master or vNext you will need to manually trigger CI build from the current branch.
 
