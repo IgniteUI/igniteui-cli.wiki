@@ -101,7 +101,7 @@ Then you can follow the wizard and generate a project with some scenarios and co
 ## Test empty project
 The command that is used in the CodeGen is the one for creating an empty project:
 ```
-ng new test-proj-codegen --collection=@igniteui/angular-schematics --theme=Custom --template=side-nav --skipInstall=true
+ng new empty-angular-project --collection="@igniteui/angular-schematics" --skipGit=true --skipInstall=true --template=empty --theme=Default
 ```
 
 ## Update CodeGen schematics reference
