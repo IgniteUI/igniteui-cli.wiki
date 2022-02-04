@@ -122,9 +122,9 @@ In some of the cases, it is also needed to update the packages in the codegen sc
 
 ## Deploy PR to CodeGen DEV environment
 
-The goal is to test all the default apps and validate against the same checklist, shown above.
+The goal is to test all the default apps and validate them against the same checklist, shown above.
 
-You can always test the PR locally by running CodeGen. You just need to take the app model, sent from the AppBuilder on [staging](https://appbuilder-staging.indigo.design/). Follow [this instruction](https://infragistics.visualstudio.com/CodeGen/_wiki/wikis/CodeGen.wiki/14/Running-and-Debugging?anchor=running-the-codegeneratorwebservice-console-app) to get the model data and send it to the `​/api​/Generate​/InternalApp` endpoint.
+You can always test the PR locally by running CodeGen. You just need to take the app model, sent from the AppBuilder on [staging](https://appbuilder-staging.indigo.design/). Follow [this instruction](https://infragistics.visualstudio.com/CodeGen/_wiki/wikis/CodeGen.wiki/14/Running-and-Debugging?anchor=running-the-codegeneratorwebservice-console-app) to get the model data and send it to the `​/api​/Generate​/InternalApp` endpoint. You need to ensure that locally you have installed the correct version of the schematics.
 
 Go to [Dev](https://infragistics.visualstudio.com/CodeGen/_release?_a=releases&view=mine&definitionId=1) release in CodeGen project and deploy CI build to run against the [PR](https://infragistics.visualstudio.com/CodeGen/_git/CodeGen/pullrequest/5798?_a=files) with the schematics update. You can find the [CI build here](https://infragistics.visualstudio.com/CodeGen/_build?definitionId=38). Then you can use the App Builder [dev](https://appbuilder-dev.indigo.design/) and test all default apps, using the same checklist as the one above.
 
