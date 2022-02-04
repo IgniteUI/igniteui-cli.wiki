@@ -107,7 +107,7 @@ ng new empty-angular-project --collection="@igniteui/angular-schematics" --skipG
 If you don't have schmeatics installed, then:
 
 ```
-ng g @igniteui/angular-schematics:component grid newGrid
+npm i -g @igniteui/angular-schematics@13.0.905-beta.0
 ```
 
 ## Update CodeGen schematics reference
