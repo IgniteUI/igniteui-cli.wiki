@@ -76,13 +76,13 @@ Keep in mind that creating a new application inside an existing application is n
   </p>
   <p>
     Use this option if there are different project templates for a specific framework type. 
-    Currently this option is available only for Ignite UI for Angular igx-ts project types. The possible values are as it follows:
+    Currently this option is available only for Ignite UI for Angular igx-ts and Ignite UI for Web Components project types. The possible values are as it follows:
  
 | template id | template description |
 | --- | --- |
-| empty-project | Project structure with routing and a home page |
+| empty | Project structure with routing and a home page |
 | side-nav | Project structure with side navigation drawer |
-| side-nav-auth | Side navigation project extended with user authentication module |
+| side-nav-auth | Side navigation project extended with user authentication module (currently only available for Ignite UI for Angular) |
 
   </p>
 </details>
