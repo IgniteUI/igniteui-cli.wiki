@@ -104,6 +104,12 @@ The command that is used in the CodeGen is the one for creating an empty project
 ng new empty-angular-project --collection="@igniteui/angular-schematics" --skipGit=true --skipInstall=true --template=empty --theme=Default
 ```
 
+If you don't have schmeatics installed, then:
+
+```
+ng g @igniteui/angular-schematics:component grid newGrid
+```
+
 ## Update CodeGen schematics reference
 The following will ensure that creating a project will not fail, however it cannot guarantee if the CodeGen, using the new `@igniteui/angular-schematics@alpha/beta/rc` will generate proper applications. In order to test that, go to CodeGen schematics project and update version of the `@igniteui/angular-schematics`. Here is a [PR](https://infragistics.visualstudio.com/CodeGen/_git/CodeGen/pullrequest/4702?_a=files) for that.
 
@@ -126,7 +132,9 @@ The goal is to test all the default apps and validate them against the same chec
 
 You can always test the PR locally by running CodeGen. You just need to take the app model, sent from the AppBuilder on [staging](https://appbuilder-staging.indigo.design/). Follow [this instruction](https://infragistics.visualstudio.com/CodeGen/_wiki/wikis/CodeGen.wiki/14/Running-and-Debugging?anchor=running-the-codegeneratorwebservice-console-app) to get the model data and send it to the `​/api​/Generate​/InternalApp` endpoint. You need to ensure that locally you have installed the correct version of the schematics.
 
-Go to [Dev](https://infragistics.visualstudio.com/CodeGen/_release?_a=releases&view=mine&definitionId=1) release in CodeGen project and deploy CI build to run against the [PR](https://infragistics.visualstudio.com/CodeGen/_git/CodeGen/pullrequest/5798?_a=files) with the schematics update. You can find the [CI build here](https://infragistics.visualstudio.com/CodeGen/_build?definitionId=38). Then you can use the App Builder [dev](https://appbuilder-dev.indigo.design/) and test all default apps, using the same checklist as the one above.
+The alternative of local testing is to use the [Test](https://infragistics.visualstudio.com/CodeGen/_release?_a=releases&view=mine&definitionId=7) pipeline in the CodeGen project and deploy CI build to run against the [PR](https://infragistics.visualstudio.com/CodeGen/_git/CodeGen/pullrequest/5798?_a=files) with the schematics update. You can find the [CI build here](https://infragistics.visualstudio.com/CodeGen/_build?definitionId=38). Then you can use the App Builder [staging](https://appbuilder-staging.indigo.design/) and test all default apps, using the same checklist as the one above.
+
+If you are about to release the CodeGen also (not only the CLI) then you can use directly the [Dev](https://infragistics.visualstudio.com/CodeGen/_release?_a=releases&view=mine&definitionId=1) release in CodeGen project and do the same. Then you can use the App Builder [dev](https://appbuilder-dev.indigo.design/) and test all default apps, using the same checklist as the one above.
 
 If the PR is not targeted against master or vNext you will need to manually trigger CI build from the current branch.
 
