@@ -134,6 +134,15 @@ You can always test the PR locally by running CodeGen. You just need to take the
 
 The alternative of local testing is to use the [Test](https://infragistics.visualstudio.com/CodeGen/_release?_a=releases&view=mine&definitionId=7) pipeline in the CodeGen project and deploy CI build to run against the [PR](https://infragistics.visualstudio.com/CodeGen/_git/CodeGen/pullrequest/5798?_a=files) with the schematics update. You can find the [CI build here](https://infragistics.visualstudio.com/CodeGen/_build?definitionId=38). Then you can use the App Builder [staging](https://appbuilder-staging.indigo.design/) and test all default apps, using the same checklist as the one above.
 
+> Note: If you get a schematics error, when trying to generate app from the application's json (using the Swagger UI), then it is possible to have an old schematics version. Clear the `CodeGeneratorWebService` solution, which will remove the empty projects:
+```console
+Clean started...
+1>------ Clean started: Project: CodeGeneratorWebService, Configuration: Debug Any CPU ------
+1>Deleting 'C:\Work\git\CodeGen\Source\WebService\bin\Debug\net5.0\empty-angular-project'
+1>Deleting 'C:\Work\git\CodeGen\Source\WebService\bin\Debug\net5.0\empty-blazor-project'
+```
+Rebuilding the solution again will produce new empty projects.
+
 If you are about to release the CodeGen also (not only the CLI) then you can use directly the [Dev](https://infragistics.visualstudio.com/CodeGen/_release?_a=releases&view=mine&definitionId=1) release in CodeGen project and do the same. Then you can use the App Builder [dev](https://appbuilder-dev.indigo.design/) and test all default apps, using the same checklist as the one above.
 
 If the PR is not targeted against master or vNext you will need to manually trigger CI build from the current branch.
