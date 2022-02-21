@@ -45,6 +45,7 @@ When a project is generated you need to test the following:
  - proper UI and experience for each of the samples
  - no lint errors
  - passing tests
+ - project can be properly built. The created bundles should be served on localhost and should be verified that the application is run successfully.
 
 For the above, you can use the VS Code `npm scripts` window in the Explorer tab and start each command them from there:
 
