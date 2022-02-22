@@ -41,11 +41,12 @@ Using commands from the topic [Getting Started with Ignite UI CLI](https://www.i
 ### Checklist
 
 When a project is generated you need to test the following:
+ - the project is built
+ - created bundles should be served on localhost and should be verified that the application is run successfully
  - console errors (for a project with all the components you need to navigate through all the samples)
  - proper UI and experience for each of the samples
  - no lint errors
  - passing tests
- - project can be properly built. The created bundles should be served on localhost and should be verified that the application is run successfully.
 
 For the above, you can use the VS Code `npm scripts` window in the Explorer tab and start each command them from there:
 
