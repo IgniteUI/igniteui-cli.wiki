@@ -42,7 +42,7 @@ Using commands from the topic [Getting Started with Ignite UI CLI](https://www.i
 
 When a project is generated you need to test the following:
  - the project is built
- - created bundles should be served on localhost and should be verified that the application is run successfully
+ - created bundles should be served on localhost and should be verified that the application is run successfully (only for major releases)
  - console errors (for a project with all the components you need to navigate through all the samples)
  - proper UI and experience for each of the samples
  - no lint errors
