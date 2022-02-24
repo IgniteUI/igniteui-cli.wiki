@@ -113,7 +113,7 @@ npm i -g @igniteui/angular-schematics@13.0.905-beta.0
 ```
 
 ## Update CodeGen schematics reference
-The following will ensure that creating a project will not fail, however it cannot guarantee if the CodeGen, using the new `@igniteui/angular-schematics@alpha/beta/rc` will generate proper applications. In order to test that, go to CodeGen schematics project and update version of the `@igniteui/angular-schematics`. Here is a [PR](https://infragistics.visualstudio.com/CodeGen/_git/CodeGen/pullrequest/4702?_a=files) for that.
+The following will ensure that creating a project will not fail, however it cannot guarantee if the CodeGen, using the new `@igniteui/angular-schematics@alpha/beta/rc` will generate proper applications. In order to test that, go to CodeGen schematics project and update version of the `@igniteui/angular-schematics`. Here is a [PR](https://infragistics.visualstudio.com/CodeGen/_git/CodeGen/pullrequest/6083?_a=files) for that.
 
 ```diff
 -$angularCliVersion = "^12.0.0"
@@ -124,11 +124,11 @@ The following will ensure that creating a project will not fail, however it cann
 
 > Note: Along with an update of the `@igniteui/angular-schematics` in most of the cases you need to update and `@angular/cli` version.
 
-In some of the cases, it is also needed to update the packages in the codegen schematics project, like it is in this [PR](https://infragistics.visualstudio.com/CodeGen/_git/CodeGen/pullrequest/6083?_a=files)
+In some of the cases, it is also needed to update the packages in the codegen schematics project, like it is in this [PR](https://infragistics.visualstudio.com/CodeGen/_git/CodeGen/pullrequest/5798?_a=files)
 
 > Note: In the above PR, the change from angular 13.0 to 13.1, brings an upgrade of typescript from 4.4 to 4.5. The latter means some [significant changes](https://github.com/IgniteUI/igniteui-cli/issues/944) in the CLI and schematics that will come in igniteui-cli@9.0.5, and therefore in `@igniteui/angular-schematics@13.0.905-beta.0`. At the same time updating the codegen schematics project is also recommended and done in the PR above.
 
-## Deploy PR to CodeGen DEV environment
+## Test PR locally or deploy PR to CodeGen Test or DEV environments
 
 The goal is to test all the default apps and validate them against the same checklist, shown above.
 
