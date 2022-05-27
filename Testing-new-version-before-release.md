@@ -6,7 +6,7 @@
  - [Schematics for Angular](#schematics-for-angular)
    - [`igniteui-angular` & `ng-add` schematic](#igniteui-angular---ng-add)
    - [`@igniteui/angular-schematics` & other schematics](#igniteuiangular-schematics)
- - [Upgrading packages]()
+ - [Upgrading packages](#upgrading-packages-using-our-angular-schematics-or-ignite-ui-cli)
  - [CodeGen](#codegen)
 
 # CLI
