@@ -6,6 +6,7 @@
  - [Schematics for Angular](#schematics-for-angular)
    - [`igniteui-angular` & `ng-add` schematic](#igniteui-angular---ng-add)
    - [`@igniteui/angular-schematics` & other schematics](#igniteuiangular-schematics)
+ - [Upgrading packages]()
  - [CodeGen](#codegen)
 
 # CLI
@@ -97,6 +98,22 @@ ng new --collection="@igniteui/angular-schematics"
 
 Then you can follow the wizard and generate a project with some scenarios and components and validate with the checklist.
 
+# Upgrading packages using our Angular Schematics or Ignite UI CLI
+
+Use the following document to test upgrade from free to licensed package:
+https://www.infragistics.com/products/ignite-ui-angular/angular/components/general/ignite-ui-licensing#upgrading-packages-using-our-angular-schematics-or-ignite-ui-cli
+
+The commands are:
+
+```
+ng g @igniteui/angular-schematics:upgrade-packages
+```
+
+or for CLI use:
+
+```
+ig upgrade-packages
+```
 
 # CodeGen
 
