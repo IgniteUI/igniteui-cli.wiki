@@ -1,0 +1,1 @@
+Follow the [Debug migrations & schematics](https://github.com/IgniteUI/igniteui-angular/wiki/Debug-migrations-&-schematics) topic in the `igniteui-angular`.
