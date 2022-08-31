@@ -35,6 +35,7 @@ Ideally maintain as close API as possible with existing package manager commands
 Upon execution the CLI should make note of the current version of the target package in the project. If specified with a range - then resolve the actually installed one (preferably from actual install to be on the safe side). While with packages following semver we might be able to just use the range for comparisons, for compatibility we should just always resolve the actual version anyway.
 
 - Clean node_modules before starting install (?)
+- Consider updating the latest version of the CLI to perform the update if updated packages rely on newer features (P1)(?)
 
 Then it should install the newer version (either left default to latest tag or as specified). Once the updated package is installed look for the following field in the package.json:
 
