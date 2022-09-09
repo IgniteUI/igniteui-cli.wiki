@@ -1,3 +1,5 @@
+# [Draft]
+
 ## Intro
 The goal is to provide a system that allows arbitrary packages (in an Ignite UI CLI project or potentially globally installed) to provide extended functionality - be it to run setup scripts of their own logic on install/update or simply to allow to extend the CLI with additional templates and in the process also allow our existing templates to be split into multiple packages and made optional if we so choose.
 
