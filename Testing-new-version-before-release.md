@@ -3,7 +3,7 @@
      - [Wizard](#wizard)
      - [Commands](#commands)
    - [Other frameworks](#other-frameworks)
- - [Schematics for Angular](#schematics-for-angular)
+ - [Migrations & Schematics for Angular](#schematics-for-angular)
    - [`igniteui-angular` & `ng-add` schematic](#igniteui-angular---ng-add)
    - [`@igniteui/angular-schematics` & other schematics](#igniteuiangular-schematics)
  - [Upgrading packages](#upgrading-packages-using-our-angular-schematics-or-ignite-ui-cli)
@@ -57,7 +57,10 @@ For the above, you can use the VS Code `npm scripts` window in the Explorer tab 
 
 For other projects like angular wrappers, react, react wrappers and web-components testing should be generating a project with all the components and again following the checklist.
 
-# Schematics for Angular
+# Migrations & Schematics for Angular
+
+## `ng update`
+Test the samples browser or other app and if it is possible create migrations for all the updates.
 
 ## `igniteui-angular` - `ng-add`
 
