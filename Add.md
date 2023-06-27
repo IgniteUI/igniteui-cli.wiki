@@ -93,6 +93,7 @@ Following is a table that demonstrates what Ignite UI for Angular templates are 
 |linear gauge       |<code>ig add linear-gauge newLinearGauge</code><details>IgxLinearGauge with different animations.</details>|
 |radial gauge       |<code>ig add radial-gauge newRadialGauge</code><details>IgxRadialGauge with different animations.</details>|
 |<b>Layouts</b>     |                                                                                               |
+|accordion          |<code>ig add accordion newAccordion</code><details>Basic IgxAccordion.</details>|
 |dock-manager (v5.2.0)| <code>ig add dock-manager newDockManager</code><details>A dock-manager with nine content slots.</details> |
 |carousel           | <code>ig add carousel newCarousel</code><details>Basic IgxCarousel.</details>                 |
 |tabs               | <code>ig add tabs newTabs</code><details>Basic IgxTabs.</details>                             |
