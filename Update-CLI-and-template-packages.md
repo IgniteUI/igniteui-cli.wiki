@@ -1,0 +1,18 @@
+# update `yarn`
+
+# update CLI packages with `yarn`
+
+`yarn upgrade`
+
+> Note: some CLI packages are also used in the templates and can be updated accordingly.
+
+# update templates
+
+ - on a generated project with all the components run an automatic migration tool, like ng cli, and update template files
+ - compare the latest project from a framework with existing templates in the CLI (with WinMerge) and update template files
+
+## update angular templates
+ - compare ng new with ig new
+ - ng update for project with all components and then move changes to templates
+
+> Notes: typescript update for CLI and all framework templates
