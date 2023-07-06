@@ -3,6 +3,7 @@
 * [Add views](add)
 * [Step by step mode](step-by-step)
 * [Angular Authentication Project Template](angular-authentication-project-template)
+* **[Update CLI and template packages](https://github.com/IgniteUI/igniteui-cli/wiki/Update-CLI-and-template-packages)**
 * **[Debug migrations & schematics](https://github.com/IgniteUI/igniteui-cli/wiki/Debug-migrations-&-schematics)**
-* **[Testing before release](https://github.com/IgniteUI/igniteui-cli/wiki/Testing-new-version-before-release)**
-* **[Publishing new version](publishing-new-versions)**
+* **[Test before release](https://github.com/IgniteUI/igniteui-cli/wiki/Testing-new-version-before-release)**
+* **[Publish new version](publishing-new-versions)**
