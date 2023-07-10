@@ -1,4 +1,5 @@
 # update `yarn`
+1. Follow [step-by-step guide](https://yarnpkg.com/getting-started/migration#step-by-step) to upgrade Yarn to Yarn Berry (Yarn 2).
 
 # update CLI packages with `yarn`
 
