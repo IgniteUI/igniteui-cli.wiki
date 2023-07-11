@@ -1,15 +1,15 @@
 # update `yarn`
 1. Follow [step-by-step guide](https://yarnpkg.com/getting-started/migration#step-by-step) to upgrade Yarn to Yarn Berry (Yarn 2).
 2. ~~Add `yargs` with the `yarn add yargs` command.~~
-3. Update `lerna`: `yarn up lerna`
-4. Update `lerna-changelog`: yarn up lerna-changelog
-5. Update `yargs`: `lerna exec -- yarn up yargs`
+
 
 
 
 # update CLI packages with `yarn`
 
-`yarn upgrade`
+1. Update `lerna`: `yarn up lerna`
+2. Update `lerna-changelog`: yarn up lerna-changelog
+3. Update `yargs`: `lerna exec -- yarn up yargs`
 
 > Note: some CLI packages are also used in the templates and can be updated accordingly.
 
