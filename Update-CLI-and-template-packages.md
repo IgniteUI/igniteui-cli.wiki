@@ -11,6 +11,10 @@
 2. Update `lerna-changelog`: yarn up lerna-changelog
 3. Update `yargs`: `lerna exec -- yarn up yargs`
 
+> Note: [yargs docs](https://yarnpkg.com/getting-started/usage)
+
+> Note: [lerna docs](https://lerna.js.org/docs/api-reference/commands)
+
 > Note: some CLI packages are also used in the templates and can be updated accordingly.
 
 # update templates
