@@ -15,7 +15,7 @@
 
 > Note: [lerna docs](https://lerna.js.org/docs/api-reference/commands)
 
-> Note: `lerna exec` execute a command for all the projects in the mono repo. `lerna exec -- yarn up yargs`, executed on a root level, will update all the yargs dependencies in all the project at once.
+> Note: `lerna exec` execute a command for all the projects in the mono repo. `lerna exec -- yarn up yargs`, executed on a root level, will update all the yargs dependencies in all the project at once. Other usage in the [CLI](https://github.com/search?q=repo%3AIgniteUI%2Figniteui-cli%20lerna&type=code).
 
 > Note: some CLI packages are also used in the templates and can be updated accordingly.
 
