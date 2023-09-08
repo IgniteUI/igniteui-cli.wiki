@@ -1,5 +1,5 @@
 # Preface
-This topic provides an introduction to generating a React application using Ignite UI CLI. It outlines the process of generating the React app and offers a look inside into the components and features present in the generated codebase.
+This topic provides an introduction to generating a React application using Ignite UI CLI and provides an overview of the components and features present in the generated codebase.
 
 ### Creating Ignite UI for React applications (v4.0.0)
 To create an application that is configured to use the Ignite UI for React controls, you need to provide the desired framework (`--framework=react`) you want, as well as the type of the project (`--type=igr-es6`). The following is an examples of how to use the `new` command to create an Ignite UI for React application:<br/>
