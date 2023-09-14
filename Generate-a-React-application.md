@@ -2,11 +2,11 @@
 This topic provides an introduction to generating a React application using Ignite UI CLI and provides an overview of the components and features present in the generated codebase.
 
 ### Creating Ignite UI for React applications (v4.0.0)
-To create an application that is configured to use the Ignite UI for React controls, you need to provide the desired framework (`--framework=react`) you want, as well as the type of the project (`--type=igr-es6`). The following is an examples of how to use the `new` command to create an Ignite UI for React application:<br/>
+To create an application that is configured to use the Ignite UI for React controls, you need to provide the desired framework (`--framework=react`) you want, as well as the type of the project (`--type=igr-ts-es6`). The following is an examples of how to use the `new` command to create an Ignite UI for React application:<br/>
 
 | Framework | Command |
 | --------- | ------- |
-| React    | <code>ig new newIgniteUIReact --framework=react --type=igr-es6</code><details>To create a project using React components, be sure to type `--type=igr-es6`. Omitting this will create a project that uses the IgniteUI for Javascript React Wrappers.</details>|
+| React    | <code>ig new newIgniteUIReact --framework=react --type=igr-ts-es6</code><details>To create a project using React components, be sure to type `--type=igr-ts-es6`. Omitting this will create a project that uses the IgniteUI for Javascript React Wrappers.</details>|
 
 <br/>
 
@@ -47,6 +47,27 @@ You don't need to manually handle client-side routing as it is handled automatic
 For more advanced routing and configuration options, refer to the `vite-plugin-ssr` documentation and its options in the Vite configuration file (`vite.config.js`).
 
 ## Testing
+The [Vitest](https://vitest.dev/) test framework is used. It shares the same config file as Vite (`vite.config.js`) with the test option configured as below:
+```
+  test: {
+    globals: true,
+    environment: 'jsdom',
+    setupFiles: ['./src/setupTests.ts']
+  },
+  // fix "require() of ES Module.." Error
+  resolve: {
+    mainFields: ['module'],
+  },
+```
+
+The components are rendered in the tests by the render method of the [React Testing Library](https://testing-library.com/docs/react-testing-library/intro).
+
+In the `setupTests.ts` we need to import the ResizeObserver from the resize-observer-polyfill as the observer is not defined on a window: https://github.com/jsdom/jsdom/issues/3368.
+```
+import '@testing-library/jest-dom'
+import ResizeObserver from 'resize-observer-polyfill'
+global.ResizeObserver = ResizeObserver
+```
 
 ## Styling
 
