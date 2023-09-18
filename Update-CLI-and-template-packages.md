@@ -31,5 +31,7 @@
 > Notes: typescript update for CLI and all framework templates
 
 # Some frequently encountered problems while updating
+## In the tests:
 - Lambda functions are already allowed in javascript so there's no need write workarounds for them (`- Unhandled promise rejection: TypeError: target is not a constructor`).
 ![image](https://github.com/IgniteUI/igniteui-cli/assets/9549439/9d8463da-3984-4444-95c3-e26af25965fa)
+- async functions with done are no longer support, either one has to be removed.
