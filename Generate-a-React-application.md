@@ -49,8 +49,6 @@ components and then dynamically load them.
 ]
 ```
 
-
-
 ## Testing
 The [Vitest](https://vitest.dev/) test framework is used. It shares the same config file as Vite (`vite.config.js`) with the test option configured as below:
 ```
