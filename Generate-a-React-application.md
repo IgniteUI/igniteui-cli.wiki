@@ -50,24 +50,36 @@ components and then dynamically load them.
 ```
 
 ## Testing
-The [Vitest](https://vitest.dev/) test framework is used. It shares the same config file as Vite (`vite.config.js`) with the test option configured as below:
+The [Vitest](https://vitest.dev/) test framework is used for testing. It shares the same config file as Vite (`vite.config.js`) with the test options configured as below:
 ```
-  test: {
+test: {
     globals: true,
     environment: 'jsdom',
-    setupFiles: ['./src/setupTests.ts']
-  },
+    setupFiles: ['./src/setupTests.ts'],
+    deps: {
+        inline: ['vitest-canvas-mock'],
+    },
+},
+```
+The config should also resolve the mainFields as module:
+```
   // fix "require() of ES Module.." Error
   resolve: {
     mainFields: ['module'],
   },
 ```
 
+For some tests a "window is not defined" error is thrown (https://github.com/vitest-dev/vitest/issues/1293#issuecomment-1560660670) as Vitest runs in nodee. Fixed by following definition in the vite.config.js:
+```
+define: process.env.VITEST ? {} : { global: 'window' }
+```
+
 The components are rendered in the tests by the render method of the [React Testing Library](https://testing-library.com/docs/react-testing-library/intro).
 
-In the `setupTests.ts` we need to import the ResizeObserver from the resize-observer-polyfill as the observer is not defined on a window: https://github.com/jsdom/jsdom/issues/3368.
+In the `setupTests.ts` we need to import the ResizeObserver from the resize-observer-polyfill as the observer is not defined on a window: https://github.com/jsdom/jsdom/issues/3368. And also import the `vitest-canvas-mock` dev dependency. Otherwise canvas getContext() not implemented error is thrown (https://stackoverflow.com/questions/48828759/unit-test-raises-error-because-of-getcontext-is-not-implemented). Ultimately, the setup file looks like this: 
 ```
 import '@testing-library/jest-dom'
+import 'vitest-canvas-mock'
 import ResizeObserver from 'resize-observer-polyfill'
 global.ResizeObserver = ResizeObserver
 ```
