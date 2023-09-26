@@ -37,4 +37,5 @@
 - async functions with done are no longer support, either one has to be removed.
 -   - Error: require() of ES Module D:\repos\igniteui-cli\node_modules\inquirer\lib\inquirer.js from D:\repos\igniteui-cli\spec\unit\PromptSession-spec.js not supported.
   Instead change the require of inquirer.js in D:\repos\igniteui-cli\spec\unit\PromptSession-spec.js to a dynamic import() which is available in all CommonJS modules. - The import(some_module) syntax is being transplied to require(some_module) which is no longer permitted:
-![image](https://github.com/IgniteUI/igniteui-cli/assets/9549439/2516f2e6-381a-4729-aa65-cddc63f16a39) A possible solution might be to wrap the require in eval()`const inquirer = await eval('import("inquirer")');`
+![image](https://github.com/IgniteUI/igniteui-cli/assets/9549439/2516f2e6-381a-4729-aa65-cddc63f16a39) 
+A possible solution might be to wrap the `import()` in eval(): `const inquirer = await eval('import("inquirer")');`
