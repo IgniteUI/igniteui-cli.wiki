@@ -7,4 +7,4 @@
 * **[Debug migrations & schematics](https://github.com/IgniteUI/igniteui-cli/wiki/Debug-migrations-&-schematics)**
 * **[Test before release](https://github.com/IgniteUI/igniteui-cli/wiki/Testing-new-version-before-release)**
 * **[Publish new version](publishing-new-versions)**
-* Update Migrations
+* [Update Migrations] (https://github.com/IgniteUI/igniteui-angular/wiki/Update-Migrations)
