@@ -111,6 +111,9 @@ To create an application that is configured to use the Ignite UI for Angular con
 | --- | --- |
 | Angular    | <code>ig new newIgniteUIAngular --framework=angular --type=igx-ts --template=side-nav</code><details><b>Using aliases: </b><code>ig new newIgniteUIAngular -f=angular -t=igx-ts --template=side-nav</code></details> |
 
+>[!NOTE]
+> After `v13.1.0` the `new` command will generate Angular applications with standalone components by default. Legacy (NgModule based) applications are still supported by providing the `--type=igx-ts-legacy` flag.
+
 ### <a id="ignite-ui-ng"></a>Creating Ignite UI for Web Components applications
 To create an application that is configured to use the Ignite UI for Web Components controls, you need to you need to execute the following command:<br/>
 
