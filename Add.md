@@ -113,6 +113,10 @@ Following is a table that demonstrates what Ignite UI for Angular templates are 
 |time-picker        | <code>ig add time-picker newTimePicker</code><details>Basic IgxTimePicker.</details>          |
 |calendar           | <code>ig add calendar newCalendar</code><details>IgxCalendar with single selection.</details> |
 
+
+>[!NOTE]
+> After `13.1.0` and based on the project type (legacy or standalone), the add command will add a standalone component template or module based one.
+
 ## Ignite UI for React templates (v4.0.0)
 Following is a table that demonstrates what Ignite UI for React templates are available:
 
