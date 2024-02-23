@@ -83,7 +83,7 @@ ng add igniteui-angular@13.1.0-beta.0
 If everything is successful then you can a component or a scenario, following this [topic](https://www.infragistics.com/products/ignite-ui-angular/angular/components/general/cli/component-templates):
 
 ```
-ng g @igniteui/angular-schematics:component grid newGrid
+ng g @igniteui/angular-schematics:component --template=grid --name=newGrid
 ```
 
 ## `@igniteui/angular-schematics`
