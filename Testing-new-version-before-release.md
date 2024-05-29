@@ -123,7 +123,7 @@ ig upgrade-packages
 ## Test empty project
 The command that is used in the CodeGen is the one for creating an empty project:
 ```
-ng new empty-angular-project --collection="@igniteui/angular-schematics" --skip-git=true --skip-nstall=true --template=empty --theme=Default
+ng new empty-angular-project --collection="@igniteui/angular-schematics" --skip-git=true --skip-install=true --template=empty --theme=Default
 ```
 
 If you don't have schmeatics installed, then:
