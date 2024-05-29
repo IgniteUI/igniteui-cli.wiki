@@ -136,10 +136,10 @@ npm i -g @igniteui/angular-schematics@13.0.905-beta.0
 The following will ensure that creating a project will not fail, however it cannot guarantee if the CodeGen, using the new `@igniteui/angular-schematics@alpha/beta/rc` will generate proper applications. In order to test that, go to CodeGen schematics project and update version of the `@igniteui/angular-schematics`. Here is a [PR](https://infragistics.visualstudio.com/CodeGen/_git/CodeGen/pullrequest/6083?_a=files) for that.
 
 ```diff
--$angularCliVersion = "^12.0.0"
--$igniteuiSchematicsVersion = "~12.0.800"
-+$angularCliVersion = "^12.1.1"
-+$igniteuiSchematicsVersion = "~12.1.810-beta.0"
+-ANGULAR_CLI_VERSION = "^12.0.0"
+-IGNITEUI_SCHEMATICS_VERSION = "~12.0.800"
++ANGULAR_CLI_VERSION = "^12.1.1"
++IGNITEUI_SCHEMATICS_VERSION = "~12.1.810-beta.0"
 ```
 
 > Note: Along with an update of the `@igniteui/angular-schematics` in most of the cases you need to update and `@angular/cli` version.
