@@ -76,14 +76,16 @@ Additionally, there are methods that can be used to request changes in the AST. 
 An example usage of `createObjectLiteralExpression` alongside `requestNewMembersInArrayLiteral` can be:
 
 ```typescript
-const newObjectLiteral = this.createObjectLiteralExpression([
+const newObjectLiteral = this.astTransformer.createObjectLiteralExpression([
   { name: "path", value: ts.factory.createStringLiteral("some-new-path") },
   { name: "component", value: ts.factory.createIdentifier("MyComponent") },
 ]);
 
 // the condition that will be used when traversing the AST
 const condition = (node: ts.ArrayLiteralExpression) =>
-  node.elements.some((e) => ts.isObjectLiteralExpression(e) && e.properties.some((p) => ts.isPropertyAssignment(p) && p.name.getText() === "path"));
+  node.elements.some((e) => ts.isObjectLiteralExpression(e)
+     && e.properties.some((p) => ts.isPropertyAssignment(p) && p.name.getText() === "path")
+  );
 
 this.astTransformer.requestNewMembersInArrayLiteral(condition, [newObjectLiteral]);
 ```
@@ -101,7 +103,7 @@ Will become this:
 ```ts
 const routes: Route[] = [
   { path: "some-path", component: SomeComponent },
-  { path: "some-new-path", component: MyComponent },
+  { path: "some-new-path", component: MyComponent }
 ];
 ```
 
@@ -119,9 +121,6 @@ The `TypeScriptASTTransformer` will only store the requested changes and will no
 > [!NOTE]
 > Calling either of these will clear the transformer's cache of requested changes.
 
-### Additional utilities
-
 ## <a name='formatting-service'>3. Formatting Service</a>
 
 The `TypeScriptFormattingService` is a utility used by the transformer after applying the changes to the AST and finalizing the source. This service will read a project's `.editorconfig` and attempt to format the parsed AST by using the `ts.LanguageService`'s formatting capabilities. It is a completely standalone utility that can be replaced with a custom one if needed.
-
