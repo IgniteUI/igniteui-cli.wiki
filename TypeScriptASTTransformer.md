@@ -8,7 +8,7 @@
 
 ## <a name='overview'>1. Overview</a>
 
-The `TypeScriptASTTransformer` utility is designed to be able to manipulate a `TypeScript` AST structure and apply different changes to it. It is platform agnostic and is only concerned with the modification of a `ts.SourceFile`. As such, it expects a source file as input and exposes multiple utility methods that stage changes for the source file. The changes are later applied consecutively during finalization.
+The `TypeScriptASTTransformer` utility is designed to be able to manipulate a `TypeScript` [AST](https://basarat.gitbook.io/typescript/overview/ast) structure and apply different changes to it. It is platform agnostic and is only concerned with the modification of a `ts.SourceFile`. As such, it expects a source file as input and exposes multiple utility methods that stage changes for the source file. The changes are later applied consecutively during finalization.
 
 Currently it can:
 
