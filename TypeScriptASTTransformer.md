@@ -64,8 +64,10 @@ The transformer contains methods that can be used to create new nodes. They are 
 | `createArrayLiteralExpression` | Creates a `ts.ArrayLiteralExpression` with the provided elements. It supports both primitive and complex elements. The newly-created array literal can be on single or multiple lines. |
 | `createCallExpression` | Creates a `ts.CallExpression` for a given identifier that calls a method. |
 | `createImportDeclaration` | Creates a node for a `ts.ImportDeclaration` that can be a side effects import, a default import or an import with named bindings. |
+| `createDynamicImport` | Creates an arrow function with no arity that returns a dynamic import. Takes the form `() => import(path).then(m => m.prop)`. |
+| `createArrowFunctionWithCallExpression` | Creates a property assignment with a zero arity arrow function as the value, which has a call expression in its body. Takes the form `memberName: () => callExpressionName(callExpressionArgs)`. |
 
-The types of imports that `createImportDeclaration` method currently supports are:
+The types of imports that the `createImportDeclaration` method currently supports are:
 - Side effects Import - `import "my-module;"`
 - Default Import - `import X from "my-module";`
 - Imports With Named Bindings - `import { X, Y... } from "my-module";`
@@ -149,11 +151,11 @@ As shown in the [Visitor Conditions](#visitor-condition) section, the transforme
 
 | Method                                 | Description                                                                                          |
 |----------------------------------------|------------------------------------------------------------------------------------------------------|
-| `requestNewMemberInObjectLiteral`      | Creates a request for an update in the AST that will add a new member (`ts.PropertyAssignment`) in an object literal expression                                 |
-| `requestJsxMemberInObjectLiteral`      | Similar to `requestNewMemberInObjectLiteral` with the only difference being that the value of the created member will be a `ts.JsxSelfClosingElement` |
-| `requestUpdateForObjectLiteralMember`  | Creates a request for an update in the AST that will change the value of a member in an object literal                                                         |
+| `requestNewMemberInObjectLiteral`      | Creates a request for an update in the AST that will add a new member (`ts.PropertyAssignment`) in an object literal expression.                                 |
+| `requestJsxMemberInObjectLiteral`      | Similar to `requestNewMemberInObjectLiteral` with the only difference being that the value of the created member will be a `ts.JsxSelfClosingElement`. |
+| `requestUpdateForObjectLiteralMember`  | Creates a request for an update in the AST that will change the value of a member in an object literal.                                                         |
 | `requestNewMembersInArrayLiteral`      | Creates a request for an update in the AST that will add `n` members in a particular `ts.ArrayLiteralExpression`. It supports an optional `anchorElement` that can be used to prepend/append the new nodes around a given target. |
-| `requestNewImportDeclaration`          | Creates a request for an update in the AST that will add a new import declaration of the forms outlined in `createImportDeclaration`                           |
+| `requestNewImportDeclaration`          | Creates a request for an update in the AST that will add a new import declaration of the forms outlined in `createImportDeclaration`.                           |
 | `requestNewArgumentInMethodCallExpression` | Creates a request which will add a new argument to a method call expression.
 
 #### Examples
@@ -243,8 +245,8 @@ The `TypeScriptAstTransformer` will only store the requested changes and will no
 
 | Method         | Description                                                                                          |
 |----------------|------------------------------------------------------------------------------------------------------|
-| `applyChanges` | Applies the aggregated changes to the `ts.SourceFile` and returns the resulting AST, does not modify the original one |
-| `finalize`     | Calls `applyChanges` internally and then prints the resulting source code, a formatter can be used to make the code prettier |
+| `applyChanges` | Applies the aggregated changes to the `ts.SourceFile` and returns the resulting AST, does not modify the original one. |
+| `finalize`     | Calls `applyChanges` internally and then prints the resulting source code, a formatter can be used to make the code prettier. |
 
 > [!NOTE]
 > Calling either of these will clear the transformer's cache of requested changes.
