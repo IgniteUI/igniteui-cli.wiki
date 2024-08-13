@@ -1,5 +1,3 @@
-# TypeScriptAstTransformer
-
 ### Table of contents
 
 1. [Overview](#overview)
