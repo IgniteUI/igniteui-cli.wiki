@@ -122,7 +122,7 @@ const newArrayLiteral = astTransformer.createArrayLiteralExpression([newObjectLi
 > [!IMPORTANT]
 > Creating new nodes with the AST transformer or the `ts.factory` and inserting them in the AST with a transformation should be handled with great care. The reason being that the AST is only built during the parsing of the source code and any  nodes added afterwards can cause unwanted behavior when some of their members are accessed - for example members such as `node.getText` or `node.parent` can cause throws or `undefined` returns. This is because `node.getText` relies on the position of the node in the AST to get its source code representation, with a dynamically added node, its position is not defined and the method will throw. For `node.parent`, the newly-created node is not aware of its parent and accessing that will return `undefined`. The parent is also only resolved during parsing of the source code and is otherwise readonly. However, a parent will be aware of its children, even if they are dynamically added nodes.
 
-### Visitor Conditions
+### Visitor Conditions <a name="visitor-condition"></a>
 
 A `visitorCondition` function is a predicate that is used by some of the methods in the AST transformer to narrow down to a specific node that is to be modified.
 
@@ -147,7 +147,7 @@ For the method `requestNewMembersInArrayLiteral`, the provided argument in the `
 
 ### Methods for modifying the AST
 
-The transformer also contains methods that can be used to request changes in the AST. All of them require a conditional predicate that is used when drilling down to the appropriate node.
+As shown in the [Visitor Condition](#visitor-condition) section, the transformer also contains methods that can be used to request changes in the AST. All of them require a predicate that is used when drilling down to the appropriate node.
 
 | Method                                 | Description                                                                                          |
 |----------------------------------------|------------------------------------------------------------------------------------------------------|
