@@ -72,6 +72,7 @@ The types of imports that `createImportDeclaration` method currently supports ar
 - Default Import - `import X from "my-module";`
 - Imports With Named Bindings - `import { X, Y... } from "my-module";`
 
+#### Examples
 An example of `createCallExpression` could be:
 
 ```ts
@@ -157,7 +158,7 @@ The transformer also contains methods that can be used to request changes in the
 | `requestNewImportDeclaration`          | Creates a request for an update in the AST that will add a new import declaration of the forms outlined in `createImportDeclaration`                           |
 | `requestNewArgumentInMethodCallExpression` | Creates a request which will add a new argument to a method call expression.
 
-
+#### Examples
 An example usage of `createObjectLiteralExpression` alongside `requestNewMembersInArrayLiteral` could be:
 
 ```typescript
