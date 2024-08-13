@@ -175,7 +175,7 @@ const condition = (node: ts.ArrayLiteralExpression) =>
 astTransformer.requestNewMembersInArrayLiteral(condition, [newObjectLiteral]);
 ```
 
-This will create a new object (`{ path: "some-new-path", component: MyComponent }`) and add it to an array literal that has an object literal member with property with a value `path`. Since the `multiline` parameter is not provided to either `astTransformer.createObjectLiteralExpression` nor `astTransformer.requestNewMembersInArrayLiteral`, the result will be an object literal on a single line, added at the end of the array literal, again on the same line.
+This will create a new object (`{ path: "some-new-path", component: MyComponent }`) and add it to an array literal that has an object literal member with property with a name `path`. Since the `multiline` parameter is not provided to either `astTransformer.createObjectLiteralExpression` nor `astTransformer.requestNewMembersInArrayLiteral`, the result will be an object literal on a single line, added at the end of the array literal, again on the same line.
 
 So this:
 ```ts
