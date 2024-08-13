@@ -1,49 +1,78 @@
-# TypeScriptASTTransformer
+# TypeScriptAstTransformer
 
 ### Table of contents
 
 1. [Overview](#overview)
-2. [API And Usage](#api)
+2. [API And Usage](#api-and-usage)
 3. [FormattingService](#formatting-service)
 
 ## <a name='overview'>1. Overview</a>
 
-The [`TypeScriptASTTransformer`](https://github.com/IgniteUI/igniteui-cli/pull/1238) utility is designed to be able to manipulate a `TypeScript` [AST](https://basarat.gitbook.io/typescript/overview/ast) structure and apply different changes to it. It is platform agnostic and is only concerned with the modification of a `ts.SourceFile`. As such, it expects a source file as input and exposes multiple utility methods that stage changes for the source file. The changes are later applied consecutively during finalization.
+The [`TypeScriptAstTransformer`](https://github.com/IgniteUI/igniteui-cli/pull/1238) utility is designed to be able to manipulate a `TypeScript` [AST](https://basarat.gitbook.io/typescript/overview/ast) structure and apply different changes to it. It is platform agnostic and is only concerned with the modification of a `ts.SourceFile`. As such, it expects a source file as input and exposes multiple utility methods that stage changes for the source file. The changes are later applied consecutively during finalization.
 
-Currently it can:
-
+### Object Literal Mutations
 - add new members to object literals
 - modify existing members of object literals
 - create new object literal expressions
+
+### Array Literal Mutations
 - prepend/append members to array literals
   - it supports an optional anchor element that it can prepend/append elements around
 - create new array literal expressions
+
+### Import Declaration Mutations
 - create new import declarations
 - add identifiers to existing import declarations
+  - will detect if the newly-added import declaration's identifier(s) already exist 
 - detect collisions between existing import declarations
-- locate variable declarations by given name and type
+
+### Method Call Expression Mutations
+- create a call expression of the form `x.call<T>(args)`
+  - where the type argument and the method arguments are optional
+- modify arguments in a method call expression
+
+### AST Node Searching
 - look up a node's ancestor and check it against a condition
 - look up a `ts.PropertyAssignment` in an object literal
 - look up an identifier/element in an array literal
-- create a call expression of the form `x.call<T>(args)`
-  - where the type argument and the method arguments are optional
-- transform the AST into source code and apply formatting
 
-## <a name='api'>2. API</a>
+### Formatting
+- transform the AST into source code and apply formatting based on [`FormatSettings`](https://github.com/IgniteUI/igniteui-cli/blob/master/packages/core/types/types-typescript.ts)
+
+
+## <a name='api-and-usage'>2. API And Usage</a>
+
+### Initialization
+To initialize the AST Transformer you need to provide a `ts.SourceFile`. Optional parameters are `ts.PrinterOptions`, `ts.CompilerOptions` and [`FormatSettings`](https://github.com/IgniteUI/igniteui-cli/blob/master/packages/core/types/types-typescript.ts).
+
+```ts
+const fileName = './mySourceFile.ts';
+const fileContent = 'const a = 5;'
+const sourceFile: ts.SourceFile = ts.createSourceFile(fileName, fileContent, ts.ScriptTarget.Latest);
+const astTransformer = new TypeScriptAstTransformer(sourceFile);
+```
+
+- The `ts.PrinterOptions` are used by the transformer's `ts.Printer` and allow for the resulting text to be modified by some parameters. For example, it can remove any comments, set the type of the new line character, etc.
+- The `ts.CompilerOptions` are used while applying the stored transformations and host a variety of options that can be used to apply to the resulting source.
+- The [`FormatSettings`](https://github.com/IgniteUI/igniteui-cli/blob/master/packages/core/types/types-typescript.ts) are used in the [`TypeScriptFormattingService`](https://github.com/IgniteUI/igniteui-cli/blob/master/packages/core/typescript/TypeScriptFormattingService.ts) to apply different styles to the resulting code, like the number of spaces/tabs, if strings should be formatted with single or double quotes, etc.
 
 ### Methods for creating nodes
 
-In the transformer, there are methods that can be used to create new nodes. They are wrappers around methods of the same/similar names in the `ts.factory` and are exposed for ease of use. They include:
+The transformer contains methods that can be used to create new nodes. They are wrappers around methods of the same/similar names in the `ts.factory` and are exposed for ease of use. 
 
-- `createObjectLiteralExpression` - creates a `ts.ObjectLiteralExpression` with a set of key-value pair properties
-  - it has an optional `transform` delegate that can be used to mutate the object's properties' values to a `ts.LiteralExpression`, by default it will transform them to a `ts.StringLiteral`
-  - the newly-created object literal can be on single or multiple lines
-- `createArrayLiteralExpression` - creates a `ts.ArrayLiteralExpression` with the provided elements
-  - it supports both primitive and complex elements
-  - the newly-created array literal can be on single or multiple lines
-- `createCallExpression` - creates a `ts.CallExpression` for a given identifier that calls a method
+| Method | Description |
+|--------|-------------|
+| `createObjectLiteralExpression` | Creates a `ts.ObjectLiteralExpression` with a set of key-value pair properties. It has an optional `transform` delegate that can be used to mutate the object's properties' values to a `ts.LiteralExpression`, by default it will transform them to a `ts.StringLiteral`. The newly-created object literal can be on single or multiple lines. |
+| `createArrayLiteralExpression` | Creates a `ts.ArrayLiteralExpression` with the provided elements. It supports both primitive and complex elements. The newly-created array literal can be on single or multiple lines. |
+| `createCallExpression` | Creates a `ts.CallExpression` for a given identifier that calls a method. |
+| `createImportDeclaration` | Creates a node for a `ts.ImportDeclaration` that can be a side effects import, a default import or an import with named bindings. |
 
-For example:
+The types of imports that `createImportDeclaration` method currently supports are:
+- Side effects Import - `import "my-module;"`
+- Default Import - `import X from "my-module";`
+- Imports With Named Bindings - `import { X, Y... } from "my-module";`
+
+An example of `createCallExpression` could be:
 
 ```ts
 const typeArg = ts.factory.createKeywordTypeNode(ts.SyntaxKind.NumberKeyword);
@@ -52,75 +81,183 @@ const callExpression = astTransformer.createCallExpression("x", "myGenericFuncti
 ```
 
 The `callExpression` variable will contain a `ts.CallExpression` node which if printed will look something like this:
-
 ```ts
 x.myGenericFunction<number>(5);
 ```
 
-- `createImportDeclaration` - creates a node for a `ts.ImportDeclaration` that can be:
-  - side effects imports - `import "my-module;"`
-  - default imports - `import X from "my-module";`
-  - imports with named bindings - `import { X, Y... } from "my-module";`
+An example of `createArrayLiteralExpression` could be:
+```ts
+const newArrayLiteral = astTransformer.createArrayLiteralExpression([
+  {
+    name: 'key1',
+    value: ts.factory.createStringLiteral('new-value'),
+  },
+  {
+    name: 'key2',
+    value: ts.factory.createNumericLiteral('5'),
+  },
+]);
+// If printed the above node will look like this - [{ key1: 'new-value' }, { key2: 5 }]
+```
+
+An example of `createObjectLiteralExpression` could be:
+```ts
+const newObjectLiteral = astTransformer.createObjectLiteralExpression(
+  [{ name: 'key1', value: ts.factory.createStringLiteral('new-value') }]
+);
+// If printed, the above node will look like this - { key1: 'new-value }
+```
+
+These two methods can be used together:
+```ts
+const newObjectLiteral = astTransformer.createObjectLiteralExpression(
+  [{ name: 'key1', value: ts.factory.createStringLiteral('new-value') }]
+);
+
+const newArrayLiteral = astTransformer.createArrayLiteralExpression([newObjectLiteral]);
+// If printed the `newArrayLiteral` node will look like this - [{ key1: 'new-value' }]
+```
+
+> [!IMPORTANT]
+> Creating new nodes with the AST transformer or the `ts.factory` and inserting them in the AST with a transformation should be handled with great care. The reason being that the AST is only built during the parsing of the source code and any  nodes added afterwards can cause unwanted behavior when some of their members are accessed - for example members such as `node.getText` or `node.parent` can cause throws or `undefined` returns. This is because `node.getText` relies on the position of the node in the AST to get its source code representation, with a dynamically added node, its position is not defined and the method will throw. For `node.parent`, the newly-created node is not aware of its parent and accessing that will return `undefined`. The parent is also only resolved during parsing of the source code and is otherwise readonly. However, a parent will be aware of its children, even if they are dynamically added nodes.
+
+### Visitor Conditions
+
+A `visitorCondition` function is a predicate that is used by some of the methods in the AST transformer to narrow down to a specific node that is to be modified.
+
+If we have the following code:
+```ts
+const myOtherArr = [];
+const myArr = [1];
+```
+
+And we want to add a new member to the array literal initializer of the const `myArr`, we can do it like so:
+```ts
+const visitorCondition = (node: ts.ArrayLiteralExpression) =>
+  node.elements.some((e) => ts.isNumericLiteral(node) && node.text === "1");
+
+astTransformer.requestNewMembersInArrayLiteral(visitorCondition, [newObjectLiteral]);
+```
+In this simplified example, the `visitorCondition` will resolve to `true` for the array that contains an element that is the numeric literal of `1`.
+For the method `requestNewMembersInArrayLiteral`, the provided argument in the `visitorCondition` will always be a `ts.ArrayLiteralExpression`, as this is the type the method is interested in modifying.
+
+> [!NOTE]
+> All methods that request changes to a specific type will at least narrow down to the concrete type and provide it as a typed argument in the `visitorCondition`.
 
 ### Methods for modifying the AST
 
-Additionally, there are methods that can be used to request changes in the AST. All of them require a conditional predicate that is used when drilling down to the appropriate node. These methods include:
+The transformer also contains methods that can be used to request changes in the AST. All of them require a conditional predicate that is used when drilling down to the appropriate node.
 
-- `requestNewMemberInObjectLiteral` - creates a request for an update in the AST that will add a new member (`ts.PropertyAssignment`) in an object literal expression
-- `requestJsxMemberInObjectLiteral` - similar to `requestNewMemberInObjectLiteral` with the only difference being that the value of the created member will be a `ts.JsxSelfClosingElement`
-- `requestUpdateForObjectLiteralMember` - creates a request for an update in the AST that will change the value of a member in an object literal
-- `requestNewMembersInArrayLiteral` - creates a request for an update in the AST that will add `n` members in a particular `ts.ArrayLiteralExpression`
-  - supports an optional `anchorElement` that can be used to prepend/append the new nods around
-- `requestNewImportDeclaration` - creates a request for an update in the AST that will add a new import declaration of the forms outlined in `createImportDeclaration`
+| Method                                 | Description                                                                                          |
+|----------------------------------------|------------------------------------------------------------------------------------------------------|
+| `requestNewMemberInObjectLiteral`      | Creates a request for an update in the AST that will add a new member (`ts.PropertyAssignment`) in an object literal expression                                 |
+| `requestJsxMemberInObjectLiteral`      | Similar to `requestNewMemberInObjectLiteral` with the only difference being that the value of the created member will be a `ts.JsxSelfClosingElement` |
+| `requestUpdateForObjectLiteralMember`  | Creates a request for an update in the AST that will change the value of a member in an object literal                                                         |
+| `requestNewMembersInArrayLiteral`      | Creates a request for an update in the AST that will add `n` members in a particular `ts.ArrayLiteralExpression`. It supports an optional `anchorElement` that can be used to prepend/append the new nodes around a given target. |
+| `requestNewImportDeclaration`          | Creates a request for an update in the AST that will add a new import declaration of the forms outlined in `createImportDeclaration`                           |
+| `requestNewArgumentInMethodCallExpression` | Creates a request which will add a new argument to a method call expression.
 
-An example usage of `createObjectLiteralExpression` alongside `requestNewMembersInArrayLiteral` can be:
+
+An example usage of `createObjectLiteralExpression` alongside `requestNewMembersInArrayLiteral` could be:
 
 ```typescript
 const newObjectLiteral = this.astTransformer.createObjectLiteralExpression([
   { name: "path", value: ts.factory.createStringLiteral("some-new-path") },
-  { name: "component", value: ts.factory.createIdentifier("MyComponent") },
+  { name: "component", value: ts.factory.createIdentifier("MyComponent") }
 ]);
 
-// the condition that will be used when traversing the AST
+// the condition that will be used when traversing the AST to narrow down to the node that we want to modify
 const condition = (node: ts.ArrayLiteralExpression) =>
   node.elements.some((e) => ts.isObjectLiteralExpression(e)
-     && e.properties.some((p) => ts.isPropertyAssignment(p) && p.name.getText() === "path")
+     && e.properties.some((p) => ts.isPropertyAssignment(p) && ts.isIdentifier(p.name) && p.name === "path")
   );
 
-this.astTransformer.requestNewMembersInArrayLiteral(condition, [newObjectLiteral]);
+astTransformer.requestNewMembersInArrayLiteral(condition, [newObjectLiteral]);
 ```
 
-This will create a new object (`{ path: "some-new-path", component: MyComponent }`) and add it to an array literal that has an object literal member with property with a value `path`.
+This will create a new object (`{ path: "some-new-path", component: MyComponent }`) and add it to an array literal that has an object literal member with property with a value `path`. Since the `multiline` parameter is not provided to either `astTransformer.createObjectLiteralExpression` nor `astTransformer.requestNewMembersInArrayLiteral`, the result will be an object literal on a single line, added at the end of the array literal, again on the same line.
 
 So this:
-
 ```ts
 const routes: Route[] = [{ path: "some-path", component: SomeComponent }];
 ```
 
 Will become this:
-
 ```ts
-const routes: Route[] = [
-  { path: "some-path", component: SomeComponent },
-  { path: "some-new-path", component: MyComponent }
-];
+const routes: Route[] = [{ path: "some-path", component: SomeComponent }, { path: "some-new-path", component: MyComponent }];
 ```
 
-Keep in mind that this is a very crude and simplified example as in reality additional checks will have to be done to make sure that the node that is being added goes precisely where it is supposed to.
+> [!NOTE]
+> Keep in mind that this is a very crude and simplified example as in reality additional checks will have to be done to make sure that the node that is being added goes precisely where it is supposed to.
+
+
+The `requestNewMembersInArrayLiteral` also has an `anchorElement` parameter that can be used to put the element before or after a specific element in the array literal. So modifying the above example to include an anchor and also to apply `multiline` for a more beautiful result can be done like this:
+```ts
+const astTransformer = new TypeScriptAstTransformer(
+  sourceFile,
+  null, // printer options
+  null, // compiler options
+  { singleQuotes: true } // format settings
+);
+
+const newObjectLiteral = this.astTransformer.createObjectLiteralExpression([
+  { name: "path", value: ts.factory.createStringLiteral("some-new-path") },
+  { name: "component", value: ts.factory.createIdentifier("MyComponent") }
+]);
+const anchorElement: PropertyAssignment = {
+  name: 'path',
+  value: ts.factory.createStringLiteral('anchor')
+};
+
+astTransformer.requestNewMembersInArrayLiteral(
+  condition, // the same as the previous example
+  [newObjectLiteral],
+  true, // prepend
+  anchorElement,
+  true // multiline
+);
+```
+
+So if we have an array literal like this:
+```ts
+const routes: Route[] = [{ path: "anchor", component: SomeComponent }];
+```
+
+After the transformation, it will become like this:
+```ts
+const routes: Route[] = [
+  {
+    path: "some-new-path",
+    value: MyComponent
+  },
+  { path: "anchor", component: SomeComponent }
+];
+```
+> [!NOTE]
+> Keep in mind that formatting will be applied only if `formatSettings` have been provided during the transformer's instantiation.
 
 Additionally, regarding any of the exposed utilities, the transformer **_will not_** attempt to fix potentially broken code as it is only concerned with the modification of the AST and not whether or not the resulting code is actually runnable.
 
 ### Updating the source file
 
-The `TypeScriptASTTransformer` will only store the requested changes and will not apply any of them until either `finalize` or `applyChanges` is called.
+The `TypeScriptAstTransformer` will only store the requested changes and will not apply any of them until either `finalize` or `applyChanges` is called.
 
-- `applyChanges` - applies the aggregated changes to the `ts.SourceFile` and returns the resulting AST, does not modify the original one
-- `finalize` - calls `applyChanges` internally and then prints the resulting source code, a formatter can be used to make the code prettier
+| Method         | Description                                                                                          |
+|----------------|------------------------------------------------------------------------------------------------------|
+| `applyChanges` | Applies the aggregated changes to the `ts.SourceFile` and returns the resulting AST, does not modify the original one |
+| `finalize`     | Calls `applyChanges` internally and then prints the resulting source code, a formatter can be used to make the code prettier |
 
 > [!NOTE]
 > Calling either of these will clear the transformer's cache of requested changes.
 
 ## <a name='formatting-service'>3. Formatting Service</a>
 
-The `TypeScriptFormattingService` is a utility used by the transformer after applying the changes to the AST and finalizing the source. This service will read a project's `.editorconfig` and attempt to format the parsed AST by using the `ts.LanguageService`'s formatting capabilities. It is a completely standalone utility that can be replaced with a custom one if needed.
+The `TypeScriptFormattingService` is a utility used by the transformer after applying the changes to the AST and finalizing the source. This service will read a project's `.editorconfig` and attempt to format the source code by using the `ts.LanguageService`'s formatting capabilities.
+
+### API
+
+| Method            | Description                                                                                          |
+|-------------------|------------------------------------------------------------------------------------------------------|
+| `applyFormatting` | Apply formatting to a source file.                                                                   |
+
+As `P1`, it will also support a formatting utility such as `biome`, `prettier`, etc.
