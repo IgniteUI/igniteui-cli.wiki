@@ -81,7 +81,7 @@ const arg = ts.factory.createNumericLiteral("5");
 const callExpression = astTransformer.createCallExpression("x", "myGenericFunction", [typeArg], [arg]);
 ```
 
-The `callExpression` variable will contain a `ts.CallExpression` node which if printed will look something like this:
+The `callExpression` constant will contain a `ts.CallExpression` node which if printed will look something like this:
 ```ts
 x.myGenericFunction<number>(5);
 ```
@@ -147,7 +147,7 @@ For the method `requestNewMembersInArrayLiteral`, the provided argument in the `
 
 ### Methods for modifying the AST
 
-As shown in the [Visitor Condition](#visitor-condition) section, the transformer also contains methods that can be used to request changes in the AST. All of them require a predicate that is used when drilling down to the appropriate node.
+As shown in the [Visitor Conditions](#visitor-condition) section, the transformer also contains methods that can be used to request changes in the AST. All of them require a predicate that is used when drilling down to the appropriate node.
 
 | Method                                 | Description                                                                                          |
 |----------------------------------------|------------------------------------------------------------------------------------------------------|
