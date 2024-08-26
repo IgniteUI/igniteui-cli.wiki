@@ -3,15 +3,15 @@
 1. [Overview](#overview)
 2. [TypeScriptNodeFactory](#node-factory)
    1. [API And Usage](#api-and-usage-factory)
-		1. [Initialization](#init-factory)
-		2. [Methods for creating nodes](#nodes-creation)
+    1. [Initialization](#init-factory)
+    2. [Methods for creating nodes](#nodes-creation)
 3. [TypeScriptAstTransformer](#ast-transformer)
    1. [API And Usage](#api-and-usage-transformer)
-		1. [Initialization](#init-transformer)
-		2. [Visitor Conditions](#visitor-conditions)
-		3. [Methods that mutate the AST](#ast-mutations)
-		4. [Updating the source file](#src-update)
-	2. [Limitations](#limitations-transformer)
+    1. [Initialization](#init-transformer)
+    2. [Visitor Conditions](#visitor-conditions)
+    3. [Methods that mutate the AST](#ast-mutations)
+    4. [Updating the source file](#src-update)
+  2. [Limitations](#limitations-transformer)
 3. [FormattingService](#formatting-service)
 
 ## <a name='overview'>1. Overview</a>
@@ -183,21 +183,28 @@ As shown in the [Visitor Conditions](#visitor-condition) section, the transforme
 An example usage of `createObjectLiteralExpression` alongside `requestNewMembersInArrayLiteral` could be:
 
 ```typescript
-const newObjectLiteral = this.astTransformer.createObjectLiteralExpression([
+const newObjectLiteral = factory.createObjectLiteralExpression([
   { name: "path", value: ts.factory.createStringLiteral("some-new-path") },
-  { name: "component", value: ts.factory.createIdentifier("MyComponent") }
+  { name: "component", value: ts.factory.createIdentifier("MyComponent") },
 ]);
 
 // the condition that will be used when traversing the AST to narrow down to the node that we want to modify
 const condition = (node: ts.ArrayLiteralExpression) =>
-  node.elements.some((e) => ts.isObjectLiteralExpression(e)
-     && e.properties.some((p) => ts.isPropertyAssignment(p) && ts.isIdentifier(p.name) && p.name === "path")
+  node.elements.some(
+    (e) =>
+      ts.isObjectLiteralExpression(e) &&
+      e.properties.some(
+        (p) =>
+          ts.isPropertyAssignment(p) &&
+          ts.isIdentifier(p.name) &&
+          p.name.text === "path"
+      )
   );
 
 astTransformer.requestNewMembersInArrayLiteral(condition, [newObjectLiteral]);
 ```
 
-This will create a new object (`{ path: "some-new-path", component: MyComponent }`) and add it to an array literal that has an object literal member with property with a name `path`. Since the `multiline` parameter is not provided to either `astTransformer.createObjectLiteralExpression` nor `astTransformer.requestNewMembersInArrayLiteral`, the result will be an object literal on a single line, added at the end of the array literal, again on the same line.
+This will create a new object (`{ path: "some-new-path", component: MyComponent }`) and add it to an array literal that has an object literal member with property with a name `path`. In this example the `multiline` parameter is not provided to either `factory.createObjectLiteralExpression` nor `astTransformer.requestNewMembersInArrayLiteral`, so the result will be an object literal on a single line, added at the end of the targeted array literal, again on the same line.
 
 So this:
 ```ts
@@ -215,24 +222,20 @@ const routes: Route[] = [{ path: "some-path", component: SomeComponent }, { path
 
 The `requestNewMembersInArrayLiteral` also has an `anchorElement` parameter that can be used to put the element before or after a specific element in the array literal. So modifying the above example to include an anchor and also to apply `multiline` for a more beautiful result can be done like this:
 ```ts
-const astTransformer = new TypeScriptAstTransformer(
-  sourceFile,
-  null, // printer options
-  null, // compiler options
-  { singleQuotes: true } // format settings
+const newObjectLiteral = factory.createObjectLiteralExpression(
+  [
+    { name: "path", value: ts.factory.createStringLiteral("some-new-path") },
+    { name: "component", value: ts.factory.createIdentifier("MyComponent") }
+  ],
+  true // multiline
 );
-
-const newObjectLiteral = this.astTransformer.createObjectLiteralExpression([
-  { name: "path", value: ts.factory.createStringLiteral("some-new-path") },
-  { name: "component", value: ts.factory.createIdentifier("MyComponent") }
-]);
 const anchorElement: PropertyAssignment = {
   name: 'path',
   value: ts.factory.createStringLiteral('anchor')
 };
 
 astTransformer.requestNewMembersInArrayLiteral(
-  condition, // the same as the previous example
+  condition,
   [newObjectLiteral],
   true, // prepend
   anchorElement,
@@ -240,23 +243,39 @@ astTransformer.requestNewMembersInArrayLiteral(
 );
 ```
 
-So if we have an array literal like this:
+So, if we have an array literal like this:
 ```ts
-const routes: Route[] = [{ path: "anchor", component: SomeComponent }];
+const routes: Route[] = [
+  { path: "anchor", component: SomeComponent }
+];
 ```
 
 After the transformation, it will become like this:
 ```ts
 const routes: Route[] = [
   {
-    path: "some-new-path",
+    path: 'some-new-path',
     value: MyComponent
   },
-  { path: "anchor", component: SomeComponent }
+  { path: 'anchor', component: SomeComponent }
 ];
 ```
+
+One thing to mention here is that our initial array is formatted on multiple lines as well. This is the reason why the newly-created object literals are added in C# style, with the opening brace on a new line. If the array was instead on a single line, like in the initial example:
+```ts
+const routes: Route[] = [{ path: "some-path", component: SomeComponent }];
+```
+Then `multiline` will only be applied for the new nodes, meaning the resulting code will look like this:
+```ts
+const routes: Route[] = [{
+    path: 'some-new-path',
+    value: MyComponent
+  }, { path: 'anchor', component: SomeComponent }
+];
+```
+
 > [!NOTE]
-> Keep in mind that formatting will be applied only if `FormatSettings` have been provided during the transformer's instantiation.
+> Also, keep in mind that formatting will be applied only if `FormatSettings` have been provided during the transformer's instantiation. And that the [FormattingService](#formatting-service) will attempt to access the FS to read editor and formatting configs and to write the final output.
 
 ### <a name='src-update'>Updating the source file</a>
 
@@ -275,7 +294,7 @@ Regarding any of the exposed utilities, the transformer **_will not_** attempt t
 
 ## <a name='formatting-service'>3. Formatting Service</a>
 
-The `TypeScriptFormattingService` is a utility used by the transformer after applying the changes to the AST and finalizing the source. This service will read a project's `.editorconfig` and attempt to format the source code by using the `ts.LanguageService`'s formatting capabilities.
+The `TypeScriptFormattingService` is a utility used by the transformer after applying the changes to the AST and finalizing the source. This service will read a project's `.editorconfig` and attempt to format the source code by using the `ts.LanguageService`'s formatting capabilities. Then it will save the file onto the file system by utilizing the [App.container](https://github.com/IgniteUI/igniteui-cli/blob/master/packages/core/util/App.ts) utility, which depending on the context can communicate directly with the physical file system or a virtual one.
 
 ### API
 
