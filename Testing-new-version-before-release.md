@@ -99,7 +99,12 @@ and create a project with the schematic.
 ng new --collection="@igniteui/angular-schematics"
 ```
 
-Then you can follow the wizard and generate a project with some scenarios and components and validate with the checklist.
+Then you can follow the wizard and generate a project with some scenarios and components and validate with the checklist. **Currently there is an issue when executing the command above and selecting a licensed feed ([Error when creating licensed project with ng new with igniteui/angular-schematics](https://github.com/IgniteUI/igniteui-cli/issues/1349))**. 
+
+```
+ng new --collection="@igniteui/angular-schematics" --name="test"
+```
+Should also be executed and tested since it created a new project with the schematics directly without a wizard.
 
 # Upgrading packages using our Angular Schematics or Ignite UI CLI
 
