@@ -9,3 +9,4 @@
 * **[Publish new version](publishing-new-versions)**
 * **[Update Migrations](https://github.com/IgniteUI/igniteui-angular/wiki/Update-Migrations)**
 * **[TypeScript AST Mutations](https://github.com/IgniteUI/igniteui-cli/wiki/TypeScript-AST-Mutations)**
+* **[Important Fixes](https://github.com/IgniteUI/igniteui-cli/wiki/Important-fixes)**
