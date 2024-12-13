@@ -32,7 +32,7 @@ It can currently create the following types of nodes:
 ### <a name='api-and-usage-factory'>2.1 API And Usage</a>
 
 #### <a name="init-factory">Initialization</a>
-When initializing the  `TypeScriptNodeFactory`, you can provide [`FormatSettings`](https://github.com/IgniteUI/igniteui-cli/blob/master/packages/core/types/types-typescript.ts) which will be used to style the newly-created nodes.
+When initializing the [TypeScriptNodeFactory](https://github.com/IgniteUI/igniteui-cli/blob/master/packages/core/typescript/TypeScriptNodeFactory.ts), you can provide [`FormatSettings`](https://github.com/IgniteUI/igniteui-cli/blob/master/packages/core/types/types-typescript.ts) which will be used to style the newly-created nodes.
 
 ```ts
 const formatSettings: FormatSettings = { singleQuotes: true };
@@ -110,7 +110,7 @@ const newArrayLiteral = factory.createArrayLiteralExpression([newObjectLiteral])
 
 ## <a name='ast-transformer'>3. TypeScriptAstTransformer</a>
 
-The [`TypeScriptAstTransformer`](https://github.com/IgniteUI/igniteui-cli/pull/1238) utility is designed to be able to manipulate a `TypeScript` [AST](https://basarat.gitbook.io/typescript/overview/ast) structure and apply different changes to it. It is platform agnostic and is only concerned with the modification of a `ts.SourceFile`. As such, it expects a source file as input and exposes multiple utility methods that stage changes for the source file. The changes are later applied consecutively during finalization.
+The [`TypeScriptAstTransformer`](https://github.com/IgniteUI/igniteui-cli/blob/master/packages/core/typescript/TypeScriptAstTransformer.ts) utility is designed to be able to manipulate a `TypeScript` [AST](https://basarat.gitbook.io/typescript/overview/ast) structure and apply different changes to it. It is platform agnostic and is only concerned with the modification of a `ts.SourceFile`. As such, it expects a source file as input and exposes multiple utility methods that stage changes for the source file. The changes are later applied consecutively during finalization.
 
 It can modify different `TypeScript` nodes as follows:
 - modify existing members of **object literals**
