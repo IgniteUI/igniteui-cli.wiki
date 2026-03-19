@@ -117,8 +117,8 @@ To create an application that is configured to use the Ignite UI for Web Compone
 
 
 ### <a id="ignite-ui-js"></a>Creating Ignite UI for jQuery applications
-To create an application that is configured to use the Ignite UI for JavaScript controls, you need to provide the desired framework you want to work with as an argument. Following are examples of how to use the `new` command to create an Ignite UI for JavaScript applications in all supported frameworks:<br/>
+To create an application that is configured to use the Ignite UI for jQuery controls, you need to provide the desired framework (`--framework=jquery`) The following is an examples of how to use the `new` command to create an Ignite UI for jQuery application:<br/>
 
 | Framework | Command |
 | --------- | ------- |
-| jQuery    | <code>ig new newIgniteUIjQuery</code><details>jQuery is the default choice so you do not need to provide the "framework" argument.</details>|
+| jQuery    | <code>ig new newIgniteUIjQuery --framework=jquery</code><details><b>Using aliases: </b><code>ig new newIgniteUIjQuery -f=jquery</code></details>|
