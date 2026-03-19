@@ -89,23 +89,6 @@ The new application is created in a directory of the same name.
   </p>
 </details>
 
-### <a id="ignite-ui-js"></a>Creating Ignite UI for JavaScript applications
-To create an application that is configured to use the Ignite UI for JavaScript controls, you need to provide the desired framework you want to work with as an argument. Following are examples of how to use the `new` command to create an Ignite UI for JavaScript applications in all supported frameworks:<br/>
-
-| Framework | Command |
-| --------- | ------- |
-| Angular | <code>ig new newIgniteUIAngular --framework=angular</code><details><b>Using aliases: </b><code>ig new newIgniteUIAngular -f=angular</code></details> |
-| React |  <code>ig new newIgniteUIReact --framework=react</code><details><b>Using aliases: </b><code>ig new newIgniteUIReact -f=react</code></details> |
-| Web Components | <code>ig new newIgniteUIWebComponents --framework=webcomponents</code><details><b>Using aliases: </b><code>ig new newIgniteUIWebComponents -f=webcomponents</code></details> |
-| jQuery    | <code>ig new newIgniteUIjQuery</code><details>jQuery is the default choice so you do not need to provide the "framework" argument.</details>|
-
-### <a id="ignite-ui-react"></a>Creating Ignite UI for React applications (v4.0.0)
-To create an application that is configured to use the Ignite UI for React controls, you need to provide the desired framework (`--framework=react`). The following is an examples of how to use the `new` command to create an Ignite UI for React application:<br/>
-
-| Framework | Command |
-| --------- | ------- |
-| React    | <code>ig new newIgniteUIReact --framework=react</code><details><b>Using aliases: </b><code>ig new newIgniteUIReact -f=react</code></details>|
-
 ### <a id="ignite-ui-ng"></a>Creating Ignite UI for Angular applications
 To create an application that is configured to use the Ignite UI for Angular controls, you need to provide "igx-ts" as your  project type argument.<br/>
 
@@ -116,9 +99,26 @@ To create an application that is configured to use the Ignite UI for Angular con
 >[!NOTE]
 > After `v13.1.0` the `new` command will generate Angular applications with standalone components by default. Legacy (NgModule based) applications are still supported by providing the `--type=igx-ts-legacy` flag.
 
+
+### <a id="ignite-ui-react"></a>Creating Ignite UI for React applications (v4.0.0)
+To create an application that is configured to use the Ignite UI for React controls, you need to provide the desired framework (`--framework=react`). The following is an examples of how to use the `new` command to create an Ignite UI for React application:<br/>
+
+| Framework | Command |
+| --------- | ------- |
+| React    | <code>ig new newIgniteUIReact --framework=react</code><details><b>Using aliases: </b><code>ig new newIgniteUIReact -f=react</code></details>|
+
+
 ### <a id="ignite-ui-web-components"></a>Creating Ignite UI for Web Components applications
 To create an application that is configured to use the Ignite UI for Web Components controls, you need to you need to execute the following command:<br/>
 
 | Framework | Command |
 | --- | --- |
 | Web Components    | <code>ig new newIgniteUIWebComponents --framework=webcomponents</code><details><b>Using aliases: </b><code>ig new newIgniteUIAngular -f=webcomponents</code></details> |
+
+
+### <a id="ignite-ui-js"></a>Creating Ignite UI for jQuery applications
+To create an application that is configured to use the Ignite UI for JavaScript controls, you need to provide the desired framework you want to work with as an argument. Following are examples of how to use the `new` command to create an Ignite UI for JavaScript applications in all supported frameworks:<br/>
+
+| Framework | Command |
+| --------- | ------- |
+| jQuery    | <code>ig new newIgniteUIjQuery</code><details>jQuery is the default choice so you do not need to provide the "framework" argument.</details>|
