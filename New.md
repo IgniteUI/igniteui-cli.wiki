@@ -3,10 +3,12 @@
 ## Overview
 `ig new [name]` creates a new Ignite UI application.
 
-Using the `new` command, you can create a new jQuery, Angular or React application.
-The application will be configured to use either [Ignite UI for JavaScript](#ignite-ui-js), [Ignite UI for React](#ignite-ui-react) or [Ignite UI for Angular](#ignite-ui-ng) controls.
+Using the `new` command, you can create a new Angular, React, Web Components or jQuery application.
+The application will be configured to use either [Ignite UI for Angular](#ignite-ui-ng), [Ignite UI for React](#ignite-ui-react), [Ignite UI for Web Components](#ignite-ui-web-components) or [Ignite UI for jQuery](#ignite-ui-js) controls.
 The new application is created in a directory of the same name.
-Keep in mind that creating a new application inside an existing application is not supported.
+
+> [!NOTE]
+> Keep in mind that creating a new application inside an existing application is not supported.
 
 ## Arguments
 <details>
@@ -25,7 +27,7 @@ Keep in mind that creating a new application inside an existing application is n
     <code>--framework</code> (alias: <code>-f</code>) <em>default value: "jquery"</em>
   </p>
   <p>
-    Framework to setup project for. The supported frameworks are jQuery, Angular and React.
+    Framework to setup project for. The supported frameworks are Angular, React, jQuery and Web Components.
   </p>
 </details>
 
@@ -35,7 +37,7 @@ Keep in mind that creating a new application inside an existing application is n
     <code>--type</code> (alias: <code>-t</code>)
   </p>
   <p>
-    The available project types depend on the selected framework. Currently, when creating an Angular project, you can select between `ig-ts` and `igx-ts` types (the latter for applications that are configured to use Ignite UI for Angular). jQuery and React projects support a single type only - `js` for jQuery and `es6` for React. As those are default project types, you do not need to provide `--type` argument when creating jQuery or React projects.
+    The available project types depend on the selected framework. Currently, Angular, React, Web Components and jQuery projects support a single type only - `igx-ts`, `igr-ts`, `igc-ts` and `js` respectively. As those are default project types, you do not need to provide `--type` argument when creating jQuery or React projects.
   </p>
 </details>
 
@@ -92,29 +94,29 @@ To create an application that is configured to use the Ignite UI for JavaScript 
 
 | Framework | Command |
 | --------- | ------- |
-| jQuery    | <code>ig new newIgniteUIjQuery</code><details>jQuery is the default choice so you do not need to provide the "framework" argument.</details>|
-| React Wrappers |  <code>ig new newIgniteUIReact --framework=react</code><details><b>Using aliases: </b><code>ig new newIgniteUIReact -f=react</code></details> |
-| Angular Wrappers  | <code>ig new newIgniteUIAngular --framework=angular --type=ig-ts</code><details><b>Using aliases: </b><code>ig new newIgniteUIAngular -f=angular -t=ig-ts</code></details> |
+| Angular | <code>ig new newIgniteUIAngular --framework=angular</code><details><b>Using aliases: </b><code>ig new newIgniteUIAngular -f=angular</code></details> |
+| React |  <code>ig new newIgniteUIReact --framework=react</code><details><b>Using aliases: </b><code>ig new newIgniteUIReact -f=react</code></details> |
 | Web Components | <code>ig new newIgniteUIWebComponents --framework=webcomponents</code><details><b>Using aliases: </b><code>ig new newIgniteUIWebComponents -f=webcomponents</code></details> |
+| jQuery    | <code>ig new newIgniteUIjQuery</code><details>jQuery is the default choice so you do not need to provide the "framework" argument.</details>|
 
 ### <a id="ignite-ui-react"></a>Creating Ignite UI for React applications (v4.0.0)
-To create an application that is configured to use the Ignite UI for React controls, you need to provide the desired framework (`--framework=react`) you want, as well as the type of the project (`--type=igr-es6`). The following is an examples of how to use the `new` command to create an Ignite UI for React application:<br/>
+To create an application that is configured to use the Ignite UI for React controls, you need to provide the desired framework (`--framework=react`). The following is an examples of how to use the `new` command to create an Ignite UI for React application:<br/>
 
 | Framework | Command |
 | --------- | ------- |
-| React    | <code>ig new newIgniteUIReact --framework=react --type=igr-es6</code><details>To create a project using React components, be sure to type `--type=igr-es6`. Omitting this will create a project that uses the IgniteUI for Javascript React Wrappers.</details>|
+| React    | <code>ig new newIgniteUIReact --framework=react</code><details><b>Using aliases: </b><code>ig new newIgniteUIReact -f=react</code></details>|
 
 ### <a id="ignite-ui-ng"></a>Creating Ignite UI for Angular applications
 To create an application that is configured to use the Ignite UI for Angular controls, you need to provide "igx-ts" as your  project type argument.<br/>
 
 | Framework | Command |
 | --- | --- |
-| Angular    | <code>ig new newIgniteUIAngular --framework=angular --type=igx-ts --template=side-nav</code><details><b>Using aliases: </b><code>ig new newIgniteUIAngular -f=angular -t=igx-ts --template=side-nav</code></details> |
+| Angular    | <code>ig new newIgniteUIAngular --framework=angular --template=side-nav</code><details><b>Using aliases: </b><code>ig new newIgniteUIAngular -f=angular --template=side-nav</code></details> |
 
 >[!NOTE]
 > After `v13.1.0` the `new` command will generate Angular applications with standalone components by default. Legacy (NgModule based) applications are still supported by providing the `--type=igx-ts-legacy` flag.
 
-### <a id="ignite-ui-ng"></a>Creating Ignite UI for Web Components applications
+### <a id="ignite-ui-web-components"></a>Creating Ignite UI for Web Components applications
 To create an application that is configured to use the Ignite UI for Web Components controls, you need to you need to execute the following command:<br/>
 
 | Framework | Command |
