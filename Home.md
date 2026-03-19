@@ -1,9 +1,7 @@
 # Ignite UI CLI
 
 ### Overview
-The Ignite UI CLI is a tool to initialize, develop, scaffold  and maintain applications in a wide variety of frameworks. It provides you with predefined templates for [Ignite UI for JavaScript](https://www.infragistics.com/products/ignite-ui), [Ignite UI for React](https://www.infragistics.com/products/ignite-ui-react) and [Ignite UI for Angular](https://www.infragistics.com/products/ignite-ui-angular) controls. Ignite UI CLI will give you a quick-start for your next project even if you are a newcomer to the Ignite UI products and to the target frameworks.<br/>
-**You can create projects and add Ignite UI for JavaScript controls in [jQuery](https://jquery.com), [Angular](https://angular.io) or [React](https://reactjs.org), executing the very same commands.**<br/>
-Using the Ignite UI CLI, you can also get advantage of the Ignite UI for Angular controls and you can implement them in your Angular 5 applications.
+The Ignite UI CLI is a tool to initialize, develop, scaffold  and maintain applications in a wide variety of frameworks. It provides you with predefined templates for [Ignite UI for Angular](https://www.infragistics.com/products/ignite-ui-angular), [Ignite UI for React](https://www.infragistics.com/products/ignite-ui-react), [Ignite UI for Web Components](https://www.infragistics.com/products/[ignite-ui-react](https://www.infragistics.com/products/ignite-ui-web-components)) and [Ignite UI for jQuery](https://www.infragistics.com/products/ignite-ui-jquery) controls. Ignite UI CLI will give you a quick-start for your next project even if you are a newcomer to the Ignite UI products and to the target frameworks.<br/>
 
 ### Getting Started
 To install the Ignite UI CLI:
@@ -28,18 +26,16 @@ Projects of different frameworks use different ports to open your application. T
 
 | Framework | Port |
 | --- | --- |
-| jQuery | http://localhost:3000/ |
-| Angular Wrappers | http://localhost:3001/ |
-| React | http://localhost:3000/ |
-| React Wrappers | http://localhost:3002/ |
 | Angular | http://localhost:4200/ |
+| React | http://localhost:3003/ |
+| Web Components | http://localhost:8000/ |
+| jQuery | http://localhost:3000/ |
 
 ### Available Commands
 * [ig new](new)
 * [ig add](add)
 * [ig start](start)
 * [ig build](build)
-* [ig quickstart](quickstart)
 * [ig generate](generate)
 * [ig help](help)
 * [ig config](config)
