@@ -37,7 +37,7 @@ The new application is created in a directory of the same name.
     <code>--type</code> (alias: <code>-t</code>)
   </p>
   <p>
-    The available project types depend on the selected framework. Currently, Angular, React, Web Components and jQuery projects support a single type only - `igx-ts`, `igr-ts`, `igc-ts` and `js` respectively. As those are default project types, you do not need to provide `--type` argument when creating jQuery or React projects.
+    The available project types depend on the selected framework. Currently, Angular, React, Web Components and jQuery projects support a single type only - `igx-ts`, `igr-ts`, `igc-ts` and `js` respectively. As those are default project types, you do not need to provide `--type` argument explicitly.
   </p>
 </details>
 
