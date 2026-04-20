@@ -42,3 +42,4 @@ Projects of different frameworks use different ports to open your application. T
 * [ig doc](doc)
 * [ig list](list)
 * [ig test](test)
+* [ig ai-config](ai-config)
