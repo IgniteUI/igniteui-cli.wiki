@@ -30,6 +30,6 @@ The `addAIConfig()` rule is automatically invoked as part of the Ignite UI Angul
 | Trigger | Command | What it does |
 | --- | --- | --- |
 | New Angular project | <code>ng new myapp --collection=@igniteui/angular-schematics</code> | Automatically runs `addAIConfig()` at the end of project creation, configuring all three MCP servers |
-| Angular `cli-config` schematic | <code>ng generate @igniteui/angular-schematics:cli-config</code> | Runs `addAIConfig()` to set up MCP servers and AI skills in an existing project |
+| Angular `ai-config` schematic | <code>ng generate @igniteui/angular-schematics:ai-config</code> | Runs `addAIConfig()` to set up MCP servers and AI skills in an existing project |
 
 When triggered, `addAIConfig()` adds the `angular-cli` MCP server in addition to the `igniteui-cli` and `igniteui-theming` servers, providing a more complete AI development environment for Angular projects.
