@@ -15,7 +15,7 @@ Once you've cloned the repo, run the following:
 ```bash
 cd [%your-repo-location%]
 git fetch origin
-git checkout vNext
+git checkout master
 yarn install
 ```
 
@@ -77,16 +77,16 @@ For packages that have **no bug fixes or features**, just leave a *version-bump*
 ### Commit changes
 
 Once you've verified the files and updated the changelog, commit your current repo state with an appropriate message (e.g. `release: [%version%]`).
-**Note** If you cannot contribute to the `vNext` branch, commit your changes to a separate branch and create a pull request.
+**Note** If you cannot contribute to the `master` branch, commit your changes to a separate branch and create a pull request.
 
 ## Tag version
 
-Once the version commit is the `vNext` branch's HEAD, you can now proceed to tag a version from [github](https://github.com/IgniteUI/igniteui-cli/releases/new) 
+Once the version commit is the `master` branch's HEAD, you can now proceed to tag a version from [github](https://github.com/IgniteUI/igniteui-cli/releases/new) 
 
 ### Draft a new release
 
 In the form, fill out the fields as follows:
- - **Target** - `vNext` branch
+ - **Target** - `master` branch
  - **Tag version** - the latest tag. An autocomplete menu will show up once you start typing, choose the appropriate version from there, to avoid typos.
  - **Release title** - copy the tag version
  - **Release message** - Take changelog part, related to that release
