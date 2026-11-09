@@ -3,14 +3,16 @@
 ## Prerequisites
 
 - Local clone of the repo
-- Yarn installed
+- Node.js 24 or later and the npm that ships with it (the repository uses npm workspaces; yarn is not needed)
 - Clean git state
 
 ```bash
 git fetch origin
 git checkout <your-branch>
-yarn install
+npm ci
 ```
+
+`npm ci` installs exactly what `package-lock.json` records, the same way CI and the publish workflow do.
 
 ## Documentation database (optional, before releasing)
 
@@ -53,12 +55,16 @@ This is the full gate: `pretest` runs `lint` then `build`, and `test` runs Jasmi
 ### 2. Bump versions
 
 ```bash
-yarn run release <version>
+npm run release -- <version>
 ```
 
-Example: `yarn run release 14.10.0-alpha.0`
+Example: `npm run release -- 14.10.0-alpha.0`
 
-This runs `lerna version` (bumps all 5 packages) then `versionScript.ts` (adjusts Angular-derived versions, syncs `server.json`, generates CHANGELOG).
+npm appends everything after `--` to `lerna version`. A bare version would reach lerna without it too, but anything starting with `-` (e.g. a lerna option) is taken by npm itself unless it comes after `--`, so keep the `--` habit.
+
+This runs `lerna version` (bumps all 5 packages), then the root `version` hook: `versionScript.ts` (adjusts Angular-derived versions and the `@igniteui/*` dependency ranges, syncs `server.json`), followed by `npm install --package-lock-only` so `package-lock.json` records the new versions. It does **not** write the CHANGELOG; that is step 4.
+
+The hook runs the compiled `scripts/versionScript.js`, so run step 1 first; on a fresh clone the script does not exist yet and the hook fails with `Cannot find module`.
 
 **Always pass an explicit version.** `lerna.json` sets `"version": "independent"` and `release` runs with `--conventional-commits`, so omitting it lets Lerna derive a bump *per package* from that package's own commits — `igniteui-cli` can land on a minor while `@igniteui/cli-core` takes a patch. `versionScript.ts` will not repair that: it rewrites the two Angular-derived packages' versions and every dependency *range*, but it never rewrites `cli` / `core` / `mcp-server`'s own versions. The result is a broken lockstep, and since `npm-publish.yml` validates `@igniteui/mcp-server` against the git tag, the publish fails.
 
@@ -77,10 +83,11 @@ Expected versions:
 - `@igniteui/angular-templates` and `@igniteui/angular-schematics` → Angular-derived version
 - CLI's dep on `@igniteui/mcp-server` is updated
 - `packages/igniteui-mcp/igniteui-doc-mcp/server.json` matches the new version
+- `package-lock.json` is modified too: it records each workspace package's version and its `@igniteui/*` ranges. Commit it with the rest; if it is left stale, the next `npm install` on anyone's machine rewrites it.
 
 **How the Angular-derived version is built:** `<angular-major>.<angular-minor>.<core-version-with-dots-removed>`. The major/minor come from the latest supported Angular; the patch is `packages/core`'s version with its dots stripped, keeping any prerelease suffix. It reads `core`, not `cli` — normally identical, but not if the lockstep broke above.
 
-So with Angular `9.0` and `yarn run release 5.1.0-beta.3`:
+So with Angular `9.0` and `npm run release -- 5.1.0-beta.3`:
 
 | Package | Version |
 |---|---|
@@ -90,6 +97,8 @@ So with Angular `9.0` and `yarn run release 5.1.0-beta.3`:
 Worth checking by hand — it is the one version the script computes rather than copies.
 
 ### 4. Edit CHANGELOG.md
+
+The version bump does not touch `CHANGELOG.md`. The repository's `igniteui-cli-changelog` agent skill drafts the section (the bump prints the exact prompt to use); review it before committing.
 
 Keep only relevant entries per package. Remove duplicates across packages — leave each entry only in the main affected package. For packages with no changes, leave a version-bump note.
 
@@ -165,7 +174,7 @@ tar tzf igniteui-mcp-server-<version>.tgz
 
 ### "You cannot publish over the previously published versions"
 
-All packages must be bumped to a new version. Run `yarn run release <new-version>`, commit, and create a new release.
+All packages must be bumped to a new version. Run `npm run release -- <new-version>`, commit, and create a new release.
 
 ### "402 Payment Required" on scoped package
 

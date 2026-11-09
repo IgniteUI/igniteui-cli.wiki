@@ -1,21 +1,19 @@
-# update `yarn`
-1. Follow [step-by-step guide](https://yarnpkg.com/getting-started/migration#step-by-step) to upgrade Yarn to Yarn Berry (Yarn 2).
-2. ~~Add `yargs` with the `yarn add yargs` command.~~
+# update CLI packages with `npm`
 
+The repository is an npm workspaces monorepo: one `package-lock.json` at the root, no yarn. Run every command from the repository root, then commit the changed `package.json` files together with `package-lock.json`.
 
+1. See what is outdated across the root and all workspaces: `npm outdated --workspaces --include-workspace-root`
+2. Update `lerna` (root dev dependency): `npm install -D lerna@latest`
+3. Update `lerna-changelog` (root dev dependency): `npm install -D lerna-changelog@latest`
+4. Update `yargs` (a dependency of `igniteui-cli` only): `npm install yargs@latest -w igniteui-cli`
 
+To update a dependency that several workspaces declare, find them with `npm ls <pkg>` and repeat `-w` for each one, e.g. `npm install <pkg>@latest -w igniteui-cli -w @igniteui/cli-core`. `-w` takes the package name or its folder (`-w packages/cli`). This replaces the old `lerna exec -- yarn up <pkg>`.
 
-# update CLI packages with `yarn`
+`npm update <pkg>` stays within the ranges already in `package.json` and only moves the lockfile; `npm install <pkg>@latest` also rewrites the range.
 
-1. Update `lerna`: `yarn up lerna`
-2. Update `lerna-changelog`: yarn up lerna-changelog
-3. Update `yargs`: `lerna exec -- yarn up yargs`
+> Note: [npm workspaces docs](https://docs.npmjs.com/cli/using-npm/workspaces)
 
-> Note: [yarn docs](https://yarnpkg.com/getting-started/usage)
-
-> Note: [lerna docs](https://lerna.js.org/docs/api-reference/commands)
-
-> Note: `lerna exec` executes a command for all the projects in the mono repo. `lerna exec -- yarn up yargs`, executed on a root level, will update all the yargs dependencies in all the projects at once. Other usage of lerna in the [CLI](https://github.com/search?q=repo%3AIgniteUI%2Figniteui-cli%20lerna&type=code).
+> Note: [lerna docs](https://lerna.js.org/docs/api-reference/commands). Lerna is still used for versioning (`npm run release`), not for installing packages. Other usage of lerna in the [CLI](https://github.com/search?q=repo%3AIgniteUI%2Figniteui-cli%20lerna&type=code).
 
 > Note: some CLI packages are also used in the templates and can be updated accordingly.
 
