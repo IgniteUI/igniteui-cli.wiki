@@ -62,7 +62,7 @@ Example: `npm run release -- 14.10.0-alpha.0`
 
 npm appends everything after `--` to `lerna version`. A bare version would reach lerna without it too, but anything starting with `-` (e.g. a lerna option) is taken by npm itself unless it comes after `--`, so keep the `--` habit.
 
-This runs `lerna version` (bumps all 5 packages), then the root `version` hook: `versionScript.ts` (adjusts Angular-derived versions and the `@igniteui/*` dependency ranges, syncs `server.json`), followed by `npm install --package-lock-only` so `package-lock.json` records the new versions. It does **not** write the CHANGELOG; that is step 4.
+This runs `lerna version` (bumps all 5 packages), then the root `version` hook: `versionScript.ts` (adjusts Angular-derived versions and the `@igniteui/*` dependency ranges, syncs `server.json`). Lerna then refreshes `package-lock.json` itself (`npm install --package-lock-only`, because `lerna.json` sets `npmClient: npm`), so the lockfile records the new versions. It does **not** write the CHANGELOG; that is step 4.
 
 The hook runs the compiled `scripts/versionScript.js`, so run step 1 first; on a fresh clone the script does not exist yet and the hook fails with `Cannot find module`.
 
